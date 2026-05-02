@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  Titel:        Violetta Schröer – Office Dienstleistungen (Produktion v2.3)
+  Version:      2.3.0  (2026-05-02)
+  Autor:        Andreas Grundke – Grundke IT-Service
+  CI:           CI 2026.01 · Grün (Kanzlei-Stil) · Cormorant Garamond + Inter
+  Stack:        Vanilla HTML/CSS/JS · GitHub Pages · Custom Domain IONOS-DNS
+
+  Beschreibung:
+    Statischer OnePager mit i18n DE/EN/PL/HR (client-seitig). Hero-Slider
+    mit 5 lokalen Bildern, Sticky-CTA-Sidebar. SEO: Schema.org
+    (AccountingService + LocalBusiness + Person + FAQPage), hreflang,
+    OpenGraph, semantisches HTML, FAQ-Block für GEO/AI-Suche.
+    A11y: Skip-Link, ARIA-Landmarks, prefers-reduced-motion, Focus-Visible.
+    DSGVO: Lokale Fonts, Maps-Consent (Zwei-Klick), kein Tracking.
+
+  Änderungshistorie:
+    2026-05-02  v1.0.0  Erste Produktion (Navy+Gold) — verworfen
+    2026-05-02  v2.0.0  Auf Cloud-Design v3 (Grün, Hero-Slider) umgestellt
+    2026-05-02  v2.1.0  Polish: Header-Btn lesbar, Hero-Padding 0,
+                        Floating-CTAs (Tel+Mail+Top), Maps-Consent,
+                        Lokale Fonts, Mobile-First, Spec-Panel-CI,
+                        Impressum/Datenschutz erweitert,
+                        Visitenkarte als Subpage
+    2026-05-02  v2.1.1  Fix Scroll-to-Top Funcname-Kollision
+    2026-05-02  v2.1.2  Lenis Smooth-Scroll (lokal) für Wheel/Trackpad
+    2026-05-02  v2.3.0  CSS in assets/css/main.css ausgelagert,
+                        Variable --gold -> --accent (sauberer Naming),
+                        Statische Sprach-Subdirs /en/ /pl/ /hr/ via
+                        build-i18n.ps1 (DE bleibt im Root), hreflang
+                        reaktiviert mit echten URLs, Sitemap mit
+                        allen 4 Sprach-Varianten + hreflang-Cluster.
+    2026-05-02  v2.2.0  Review-Polish (UI/Copy/SEO+GEO):
+                        - Lucide lokal, hreflang/Sitemap aufgeräumt,
+                          WebSite-Schema, Geo-Koords korrekt, NAP einheitlich
+                        - 5 H1 → 1 H1 + H2.hero-h, Hero-Bilder als <img>
+                          mit fetchpriority/lazy/alt, inaktive Slides
+                          aria-hidden+inert
+                        - scroll-margin-top + Lenis-Anker-Hook,
+                          inline onclicks raus (CSP), aria-current Token
+                        - transition:all → konkret, Drop-Cap Mobile-Off,
+                          Hero-Höhe responsive, typo Quotes, tabular-nums,
+                          PL-Tippfehler
+                        - Copy: alle 12 Vorschläge in DE/EN/PL/HR + Schema
+  ============================================================================
+-->
+<html lang="pl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#2f5638"/>
+
+<title>Violetta Schröer – Specjalistka podatkowa Grasbrunn k. Monachium · Księgowość, płace, płace budowlane</title>
+<meta name="description" content="Certyfikowana specjalistka podatkowa (IHK) w Grasbrunn k. Monachium. Osobista księgowość finansowa, płace, płace budowlane i usługi biurowe. Ponad 20 lat doświadczenia. Wielojęzycznie DE/EN/PL/HR."/>
+<meta name="author" content="Violetta Schröer"/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<link rel="canonical" href="https://violetta-schroeer.de/pl/"/>
+
+<!-- hreflang: statische Sprach-Subdirs werden per build-i18n.ps1 erzeugt.
+     Pro Variante wird canonical jeweils auf die eigene URL gesetzt. -->
+<link rel="alternate" hreflang="de"        href="https://violetta-schroeer.de/"/>
+<link rel="alternate" hreflang="en"        href="https://violetta-schroeer.de/en/"/>
+<link rel="alternate" hreflang="pl"        href="https://violetta-schroeer.de/pl/"/>
+<link rel="alternate" hreflang="hr"        href="https://violetta-schroeer.de/hr/"/>
+<link rel="alternate" hreflang="x-default" href="https://violetta-schroeer.de/"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Violetta Schröer – Specjalistka podatkowa Grasbrunn k. Monachium · Księgowość, płace, płace budowlane"/>
+<meta property="og:description" content="Certyfikowana specjalistka podatkowa (IHK) w Grasbrunn k. Monachium. Osobista księgowość finansowa, płace, płace budowlane i usługi biurowe. Ponad 20 lat doświadczenia. Wielojęzycznie DE/EN/PL/HR."/>
+<meta property="og:url" content="https://violetta-schroeer.de/pl/"/>
+<meta property="og:locale" content="pl_PL"/>
+<meta property="og:locale:alternate" content="en_US"/>
+<meta property="og:locale:alternate" content="pl_PL"/>
+<meta property="og:locale:alternate" content="hr_HR"/>
+<meta property="og:image" content="https://violetta-schroeer.de/assets/img/og-image.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Violetta Schröer – Office Dienstleistungen, Grasbrunn bei München"/>
+<meta name="twitter:card" content="summary_large_image"/>
+
+<!-- Favicon: grünes SVG-Logo -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%234a7a55'/%3E%3Crect x='6' y='40' width='62' height='3.2' fill='%23fff'/%3E%3Crect x='6' y='50' width='62' height='3.2' fill='%23fff'/%3E%3Crect x='6' y='60' width='62' height='3.2' fill='%23fff'/%3E%3C/svg%3E"/>
+
+<!-- ============ SCHEMA.ORG (SEO + GEO/AI-Suche) ============ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["AccountingService", "LocalBusiness"],
+  "@id": "https://violetta-schroeer.de/#business",
+  "name": "Violetta Schröer – Office Dienstleistungen",
+  "alternateName": "Schröer Office Dienstleistungen",
+  "description": "Steuerfachwirtin (IHK) in Grasbrunn bei München. Persönliche Finanzbuchhaltung, Lohnbuchhaltung, Baulöhne und Büroservice für KMU, Handwerk und Selbstständige. Mehrsprachig DE/EN/PL/HR.",
+  "url": "https://violetta-schroeer.de",
+  "image": "https://violetta-schroeer.de/assets/img/Frau-Schröer.png",
+  "telephone": "+498966682201",
+  "email": "info@violetta-schroeer.de",
+  "founder": { "@id": "https://violetta-schroeer.de/#person" },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Bretonischer Ring 18",
+    "postalCode": "85630",
+    "addressLocality": "Grasbrunn",
+    "addressRegion": "BY",
+    "addressCountry": "DE"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 48.0703, "longitude": 11.7406 },
+  "areaServed": [
+    { "@type": "City", "name": "München" },
+    { "@type": "City", "name": "Grasbrunn" },
+    { "@type": "City", "name": "Haar" },
+    { "@type": "City", "name": "Vaterstetten" },
+    { "@type": "City", "name": "Putzbrunn" },
+    { "@type": "City", "name": "Ottobrunn" },
+    { "@type": "AdministrativeArea", "name": "Landkreis München" }
+  ],
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "09:00", "closes": "17:00"
+  }],
+  "priceRange": "€€",
+  "currenciesAccepted": "EUR",
+  "paymentAccepted": "Überweisung, SEPA-Lastschrift",
+  "knowsLanguage": ["de","en","pl","hr"],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog", "name": "Leistungen",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Finanzbuchhaltung", "description": "Laufende Buchführung nach DATEV-Standard, Belegerfassung, Kontenabstimmung, USt-Voranmeldung, BWA." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lohnbuchhaltung", "description": "Monatliche Lohn- und Gehaltsabrechnungen mit allen Meldungen an Krankenkassen und Finanzamt." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Baulöhne", "description": "Spezialisiert auf Bau- und Handwerksbranche: SOKA-BAU, ULAK, Winterbau-Umlage." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vorbereitende Buchhaltung", "description": "Saubere Vorbereitung für den Steuerberater zur effizienten Jahresabschluss-Erstellung." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Büroservice", "description": "Ablage, Schriftverkehr, Mahnwesen, Reisekosten-Abrechnung." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Beratung", "description": "Persönliches Gespräch zu Ihren Zahlen, mehrsprachig DE/EN/PL/HR." } }
+    ]
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://violetta-schroeer.de/#person",
+  "name": "Violetta Schröer",
+  "jobTitle": "Steuerfachwirtin (IHK), Geschäftsführerin",
+  "worksFor": { "@id": "https://violetta-schroeer.de/#business" },
+  "knowsLanguage": ["de","en","pl","hr"],
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "credentialCategory": "Steuerfachwirtin",
+    "recognizedBy": { "@type": "Organization", "name": "IHK München und Oberbayern" }
+  },
+  "image": "https://violetta-schroeer.de/assets/img/Frau-Schröer.png"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://violetta-schroeer.de/#website",
+  "url": "https://violetta-schroeer.de/",
+  "name": "Violetta Schröer – Office Dienstleistungen",
+  "inLanguage": ["de-DE", "en", "pl", "hr"],
+  "publisher": { "@id": "https://violetta-schroeer.de/#business" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Was unterscheidet eine Steuerfachwirtin von einem Steuerberater?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Kurz gesagt: Ich übernehme Ihre laufende Buchhaltung, Lohnabrechnung und alle Vorbereitungsarbeiten – den Jahresabschluss und die finale Steuerberatung übernimmt Ihr Steuerberater. Das ist gesetzlich klar geregelt (§ 6 StBerG) und für viele KMU die kostengünstigere Lösung." }
+    },
+    { "@type": "Question", "name": "Welche Leistungen bietet Schröer Office Dienstleistungen an?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sechs Kernleistungen: Finanzbuchhaltung (DATEV), Lohnbuchhaltung mit allen SV-Meldungen, Baulöhne mit SOKA-BAU, vorbereitende Buchhaltung für den Steuerberater, allgemeiner Büroservice (Mahnwesen, Korrespondenz, Reisekosten) sowie persönliche Beratung in Deutsch, Englisch, Polnisch und Kroatisch." }
+    },
+    { "@type": "Question", "name": "Für welche Branchen ist Violetta Schröer spezialisiert?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Schwerpunkt sind kleine und mittelständische Unternehmen, Handwerksbetriebe und Selbstständige in München und Umgebung. Besondere Erfahrung in der Bau- und Handwerksbranche mit SOKA-BAU, ULAK und tariflichen Lohnabrechnungen." }
+    },
+    { "@type": "Question", "name": "Wo befindet sich der Standort und welche Region wird betreut?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Der Standort ist Bretonischer Ring 18, 85630 Grasbrunn bei München. Betreut werden Unternehmen in Grasbrunn, München, Haar, Vaterstetten, Putzbrunn, Ottobrunn und im gesamten Landkreis München. Termine vor Ort oder digital möglich." }
+    },
+    { "@type": "Question", "name": "Welche Sprachen werden gesprochen?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Beratung und Korrespondenz sind möglich in Deutsch, Englisch, Polnisch und Kroatisch. Damit können auch Mitarbeitende und Geschäftspartner in ihrer Muttersprache betreut werden." }
+    },
+    { "@type": "Question", "name": "Wie läuft die Zusammenarbeit konkret ab?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In vier Schritten: 1. Unverbindliches Kennenlerngespräch (telefonisch oder vor Ort), 2. Transparentes Pauschalangebot auf Bedarf zugeschnitten, 3. Sichere Belegübergabe digital oder im Ordner, 4. Laufende Betreuung mit monatlichen Auswertungen." }
+    },
+    { "@type": "Question", "name": "Wie kann ich einen Termin vereinbaren?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Per Telefon unter +49 89 666 822 01 oder per E-Mail an info@violetta-schroeer.de. Rückmeldung erfolgt innerhalb eines Werktags. Sprechzeiten: Montag bis Freitag 09:00–17:00." }
+    }
+  ]
+}
+</script>
+
+<!-- Lokale Schriftarten (DSGVO-konform, kein Google CDN) -->
+<link rel="stylesheet" href="/fonts/fonts.css"/>
+<!-- Lenis: smooth-Scroll für Mausrad + Touch (lokal, ~14 KB) -->
+<link rel="stylesheet" href="/js/lenis.css"/>
+
+<link rel="stylesheet" href="/css/main.css"/>
+</head>
+<body>
+
+<a href="#main" class="skip-link" data-i18n="skip_link">Przejdź do treści głównej</a>
+
+<!-- ============ TOPBAR ============ -->
+<div class="topbar" role="complementary" aria-label="Schnellkontakt und Sprachwahl">
+  <div class="wrap">
+    <div class="meta">
+      <a href="tel:+498966682201" aria-label="Anrufen +49 89 666 822 01"><i data-lucide="phone" aria-hidden="true"></i><span>+49 89 666 822 01</span></a>
+      <span class="sep hide-sm" aria-hidden="true">·</span>
+      <a href="mailto:info@violetta-schroeer.de" class="hide-sm" aria-label="E-Mail an info@violetta-schroeer.de"><i data-lucide="mail" aria-hidden="true"></i><span>info@violetta-schroeer.de</span></a>
+      <span class="sep hide-sm" aria-hidden="true">·</span>
+      <span class="hide-sm" style="display:inline-flex;align-items:center;gap:7px;"><i data-lucide="clock" aria-hidden="true"></i><span data-i18n="topbar_hours">Pn–Pt 09:00–17:00</span></span>
+    </div>
+    <div class="lang-wrap">
+      <span class="lang-label"><i data-lucide="globe" aria-hidden="true"></i><span data-i18n="lang_label">Wybierz język</span></span>
+      <div class="lang-sw pulse" id="lang-sw" role="group" aria-label="Sprache">
+        <a href="/" data-lang="de" hreflang="de" rel="alternate">DE</a>
+        <a href="/en/" data-lang="en" hreflang="en" rel="alternate">EN</a>
+        <a href="/pl/" data-lang="pl" class="act" hreflang="pl" rel="alternate">PL</a>
+        <a href="/hr/" data-lang="hr" hreflang="hr" rel="alternate">HR</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site" role="banner">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Schröer – Office Dienstleistungen">
+      <svg viewBox="0 0 100 100" width="50" height="50" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="#4a7a55"/>
+        <rect x="6" y="40" width="62" height="3.2" fill="#fff"/>
+        <rect x="6" y="50" width="62" height="3.2" fill="#fff"/>
+        <rect x="6" y="60" width="62" height="3.2" fill="#fff"/>
+      </svg>
+      <span>
+        <span class="name">Schröer</span><br/>
+        <span class="tagline" data-i18n="logo_tagline">Usługi biurowe</span>
+      </span>
+    </a>
+    <nav class="main" id="mainnav" role="navigation" aria-label="Hauptmenü">
+      <a href="#leistungen" data-i18n="nav_services">Usługi</a>
+      <a href="#ueber" data-i18n="nav_about">O mnie</a>
+      <a href="#ablauf" data-i18n="nav_process">Przebieg</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a href="#kontakt" data-i18n="nav_contact">Kontakt</a>
+      <a href="#kontakt" class="btn btn-primary" data-i18n="nav_cta">Umów spotkanie</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mainnav">
+      <i data-lucide="menu" aria-hidden="true"></i>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO – Slider + Sticky CTA ============ -->
+<section class="hero" id="top" aria-label="Hero">
+  <div class="hero-grid">
+    <div class="hero-slider" id="hero-slider">
+
+      <div class="hero-slide act" data-slide="0">
+        <img class="bg-img" src="/img/hero/slide5-buero.jpg" alt="Empfangsbüro – Schröer Office Dienstleistungen, Grasbrunn b. München" width="1920" height="1280" fetchpriority="high" decoding="async"/>
+        <div class="copy">
+          <div class="hello-row" aria-hidden="true">
+            <span class="hello-chip">Herzlich willkommen</span>
+            <span class="hello-chip">Welcome</span>
+            <span class="hello-chip">Witamy</span>
+            <span class="hello-chip">Dobrodošli</span>
+          </div>
+          <h1>
+            <span data-i18n="hero1_h1_a">Mówimy</span>
+            <span class="italic" data-i18n="hero1_h1_b">Twoim językiem.</span>
+          </h1>
+          <p class="sub" data-i18n="hero1_sub">Księgowość, płace i płace budowlane w czterech językach – DE, EN, PL, HR. Od ponad 20 lat dla rzemieślników i MŚP w Monachium i okolicy.</p>
+          <div class="lang-hint">
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            <span data-i18n="hero1_lang_hint">Wybierz język w prawym górnym rogu</span>
+          </div>
+          <div class="cta-row">
+            <a href="#leistungen" class="btn btn-gold">
+              <span data-i18n="hero_cta_services">Zobacz usługi</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#kontakt" class="btn btn-outline-light">
+              <span data-i18n="hero_cta_contact">Umów termin</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" data-slide="1" aria-hidden="true" inert>
+        <img class="bg-img" src="/img/hero/slide1-steuerformulare.jpg" alt="Steuerformulare und Buchhaltungsunterlagen am Arbeitsplatz" width="1920" height="1280" loading="lazy" decoding="async"/>
+        <div class="copy">
+          <div class="hello-row" aria-hidden="true">
+            <span class="hello-chip">Herzlich willkommen</span>
+            <span class="hello-chip">Welcome</span>
+            <span class="hello-chip">Witamy</span>
+            <span class="hello-chip">Dobrodošli</span>
+          </div>
+          <span class="eyebrow-c" data-i18n="hero2_eyebrow">Księgowość finansowa</span>
+          <h2 class="hero-h">
+            <span data-i18n="hero2_h1_a">Czyste księgi.</span>
+            <span class="italic" data-i18n="hero2_h1_b">Klarowne raporty.</span>
+          </h2>
+          <p class="sub" data-i18n="hero2_sub">Standard DATEV, miesięczne BWA i deklaracje VAT – terminowo i przejrzyście.</p>
+          <div class="cta-row">
+            <a href="#leistungen" class="btn btn-gold">
+              <span data-i18n="hero_cta_services">Zobacz usługi</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#kontakt" class="btn btn-outline-light">
+              <span data-i18n="hero_cta_contact">Umów termin</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" data-slide="2" aria-hidden="true" inert>
+        <img class="bg-img" src="/img/hero/slide4-belege.jpg" alt="Lohnabrechnungs- und Baulohn-Belege im Ordner" width="1920" height="1280" loading="lazy" decoding="async"/>
+        <div class="copy">
+          <div class="hello-row" aria-hidden="true">
+            <span class="hello-chip">Herzlich willkommen</span>
+            <span class="hello-chip">Welcome</span>
+            <span class="hello-chip">Witamy</span>
+            <span class="hello-chip">Dobrodošli</span>
+          </div>
+          <span class="eyebrow-c" data-i18n="hero3_eyebrow">Płace i płace budowlane</span>
+          <h2 class="hero-h">
+            <span data-i18n="hero3_h1_a">Rozliczenia płac.</span>
+            <span class="italic" data-i18n="hero3_h1_b">Punktualnie. Także w budownictwie.</span>
+          </h2>
+          <p class="sub" data-i18n="hero3_sub">Specjalizacja: SOKA-BAU, płace taryfowe, wszystkie zgłoszenia ZUS – miesiąc po miesiącu.</p>
+          <div class="cta-row">
+            <a href="#leistungen" class="btn btn-gold">
+              <span data-i18n="hero_cta_services">Zobacz usługi</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#kontakt" class="btn btn-outline-light">
+              <span data-i18n="hero_cta_contact">Umów termin</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" data-slide="3" aria-hidden="true" inert>
+        <img class="bg-img" src="/img/hero/slide2-schreibtisch.jpg" alt="Persönliche Beratung am Schreibtisch" width="1920" height="1280" loading="lazy" decoding="async"/>
+        <div class="copy">
+          <div class="hello-row" aria-hidden="true">
+            <span class="hello-chip">Herzlich willkommen</span>
+            <span class="hello-chip">Welcome</span>
+            <span class="hello-chip">Witamy</span>
+            <span class="hello-chip">Dobrodošli</span>
+          </div>
+          <span class="eyebrow-c" data-i18n="hero4_eyebrow">Osobiście i wielojęzycznie</span>
+          <h2 class="hero-h">
+            <span data-i18n="hero4_h1_a">Jedna osoba kontaktowa.</span>
+            <span class="italic" data-i18n="hero4_h1_b">Cztery języki.</span>
+          </h2>
+          <p class="sub" data-i18n="hero4_sub">DE · EN · PL · HR – komunikacja bez tarć. Bezpośrednio, bez call center.</p>
+          <div class="cta-row">
+            <a href="#ueber" class="btn btn-gold">
+              <span data-i18n="hero_cta_about">Więcej o mnie</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#kontakt" class="btn btn-outline-light">
+              <span data-i18n="hero_cta_contact">Umów termin</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" data-slide="4" aria-hidden="true" inert>
+        <img class="bg-img" src="/img/hero/slide3-unterlagen.jpg" alt="Bürostandort Bretonischer Ring 18, Grasbrunn" width="1920" height="1280" loading="lazy" decoding="async"/>
+        <div class="copy">
+          <div class="hello-row" aria-hidden="true">
+            <span class="hello-chip">Herzlich willkommen</span>
+            <span class="hello-chip">Welcome</span>
+            <span class="hello-chip">Witamy</span>
+            <span class="hello-chip">Dobrodošli</span>
+          </div>
+          <span class="eyebrow-c" data-i18n="hero5_eyebrow">Grasbrunn k. Monachium</span>
+          <h2 class="hero-h">
+            <span data-i18n="hero5_h1_a">Zakorzenione lokalnie.</span>
+            <span class="italic" data-i18n="hero5_h1_b">Cyfrowo zorganizowane.</span>
+          </h2>
+          <p class="sub" data-i18n="hero5_sub">Osobiste spotkanie w Grasbrunn lub cyfrowe przekazanie dokumentów – Ty decydujesz, co pasuje do Twojego dnia.</p>
+          <div class="cta-row">
+            <a href="#kontakt" class="btn btn-gold">
+              <span data-i18n="hero_cta_contact">Umów termin</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#leistungen" class="btn btn-outline-light">
+              <span data-i18n="hero_cta_services">Zobacz usługi</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-dots" role="tablist" aria-label="Slider Steuerung">
+        <button class="act" data-go="0" aria-label="Slide 1"></button>
+        <button data-go="1" aria-label="Slide 2"></button>
+        <button data-go="2" aria-label="Slide 3"></button>
+        <button data-go="3" aria-label="Slide 4"></button>
+        <button data-go="4" aria-label="Slide 5"></button>
+      </div>
+      <div class="hero-arrows">
+        <button id="hero-prev" aria-label="Vorherige Slide"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+        <button id="hero-next" aria-label="Nächste Slide"><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <aside class="hero-cta" aria-label="Direkter Kontakt">
+      <span class="cta-eyebrow" data-i18n="cta_eyebrow">Bezpośredni kontakt</span>
+      <h2 class="cta-h">
+        <span data-i18n="cta_h_a">Rozmawiaj bezpośrednio</span>
+        <span class="italic" data-i18n="cta_h_b">ze mną.</span>
+      </h2>
+      <p class="cta-sub" data-i18n="cta_sub">Niezobowiązująca rozmowa – odpowiedź w ciągu jednego dnia roboczego.</p>
+
+      <a href="tel:+498966682201" class="cta-block">
+        <div class="cta-row-i">
+          <div class="cta-ico"><i data-lucide="phone" aria-hidden="true"></i></div>
+          <div>
+            <div class="lbl" data-i18n="cta_phone_lbl">Telefon</div>
+            <div class="val">+49 89 666 822 01</div>
+          </div>
+        </div>
+        <div class="hint" data-i18n="cta_phone_hint">Pn–Pt 09:00–17:00</div>
+      </a>
+
+      <a href="mailto:info@violetta-schroeer.de?subject=Anfrage%20Erstgespr%C3%A4ch" class="cta-block">
+        <div class="cta-row-i">
+          <div class="cta-ico"><i data-lucide="mail" aria-hidden="true"></i></div>
+          <div>
+            <div class="lbl" data-i18n="cta_mail_lbl">E-mail</div>
+            <div class="val">info@violetta-schroeer.de</div>
+          </div>
+        </div>
+        <div class="hint" data-i18n="cta_mail_hint">Odpowiedź w ciągu 1 dnia roboczego</div>
+      </a>
+
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Bretonischer+Ring+18,+85630+Grasbrunn" target="_blank" rel="noopener" data-route="grasbrunn" class="hours" title="Route berechnen">
+        <i data-lucide="map-pin" aria-hidden="true"></i>
+        <span><strong style="color:var(--ink);">Bretonischer Ring 18</strong><br/>85630 Grasbrunn<br/><span class="map-link-hint" data-i18n="map_link_hint">Wyznacz trasę →</span></span>
+      </a>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ TRUST BAR ============ -->
+<aside class="trust" aria-label="Qualitätsmerkmale">
+  <div class="wrap">
+    <div class="trust-item"><i data-lucide="award" aria-hidden="true"></i><span data-i18n="trust1">Specjalistka podatkowa (IHK)</span></div>
+    <span class="sep" aria-hidden="true">·</span>
+    <div class="trust-item"><i data-lucide="shield-check" aria-hidden="true"></i><span data-i18n="trust2">Certyfikat DATEV</span></div>
+    <span class="sep" aria-hidden="true">·</span>
+    <div class="trust-item"><i data-lucide="hard-hat" aria-hidden="true"></i><span data-i18n="trust3">Doświadczenie SOKA-BAU</span></div>
+    <span class="sep" aria-hidden="true">·</span>
+    <div class="trust-item"><i data-lucide="languages" aria-hidden="true"></i><span data-i18n="trust4">DE · EN · PL · HR</span></div>
+    <span class="sep" aria-hidden="true">·</span>
+    <div class="trust-item"><i data-lucide="lock" aria-hidden="true"></i><span data-i18n="trust5">Zgodność z RODO</span></div>
+  </div>
+</aside>
+
+<!-- ============ USP ============ -->
+<section class="usp-row" aria-labelledby="usp-heading">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow-c" data-i18n="usp_eyebrow">Czego się spodziewać</span>
+      <h2 id="usp-heading">
+        <span data-i18n="usp_h2_a">Coś więcej niż księgowanie.</span>
+        <span class="italic" data-i18n="usp_h2_b">Niezawodny partner.</span>
+      </h2>
+    </div>
+    <div class="usp-grid">
+      <div class="usp-cell">
+        <div class="ico-circle"><i data-lucide="award" aria-hidden="true"></i></div>
+        <h3 data-i18n="usp1_t">20 lat praktyki</h3>
+        <p data-i18n="usp1_s">Księgowość, płace i płace budowlane – od 2003 dla MŚP w okolicy Monachium.</p>
+      </div>
+      <div class="usp-cell">
+        <div class="ico-circle"><i data-lucide="laptop" aria-hidden="true"></i></div>
+        <h3 data-i18n="usp2_t">Procesy cyfrowe</h3>
+        <p data-i18n="usp2_s">DATEV. Dokumenty cyfrowo. Raporty zawsze dostępne.</p>
+      </div>
+      <div class="usp-cell">
+        <div class="ico-circle"><i data-lucide="user-check" aria-hidden="true"></i></div>
+        <h3 data-i18n="usp3_t">Osobisty kontakt</h3>
+        <p data-i18n="usp3_s">Jedna osoba kontaktowa – bezpośrednio, bez zbędnych objazdów.</p>
+      </div>
+      <div class="usp-cell">
+        <div class="ico-circle"><i data-lucide="languages" aria-hidden="true"></i></div>
+        <h3 data-i18n="usp4_t">Wielojęzycznie</h3>
+        <p data-i18n="usp4_s">DE · EN · PL · HR – komunikacja bez tarć.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="ueber" aria-labelledby="about-heading">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-photos">
+        <div class="frame" aria-hidden="true"></div>
+        <div class="main-photo" style="background-image:url('assets/img/Frau-Schröer.png');"
+             role="img" aria-label="Portrait Violetta Schröer"></div>
+        <div class="small-photo" style="background-image:url('assets/img/hero/slide2-schreibtisch.jpg');" aria-hidden="true"></div>
+      </div>
+      <div class="about-text">
+        <span class="eyebrow-c" data-i18n="about_eyebrow">O mnie</span>
+        <h2 id="about-heading">
+          <span data-i18n="about_h2_a">O Violetcie Schröer.</span>
+          <span class="italic" data-i18n="about_h2_b">Dwie dekady w świecie liczb.</span>
+        </h2>
+        <p data-i18n="about_p1">Od 2003 roku wspieram przedsiębiorców, zakłady rzemieślnicze i osoby samozatrudnione w Monachium i okolicy we wszystkich kwestiach bieżącej księgowości i płac.</p>
+        <p data-i18n="about_p2">Starannie ewidencjonuję dokumenty, uzgadniam konta, rozliczam płace na czas i wyjaśniam raporty tak, byś je rozumiał.</p>
+        <p data-i18n="about_p3">Mój sposób pracy jest jasny: słucham, sprawdzam dokładnie, dotrzymuję terminów – i zachowuję dyskrecję. Bez standardowych pakietów, bez ukrytych dopłat – tylko rzetelna praca w przejrzystej cenie ryczałtowej.</p>
+        <div class="about-features">
+          <div class="f"><i data-lucide="check" aria-hidden="true"></i><span data-i18n="about_f1">Specjalistka podatkowa (IHK)</span></div>
+          <div class="f"><i data-lucide="check" aria-hidden="true"></i><span data-i18n="about_f2">Certyfikat DATEV</span></div>
+          <div class="f"><i data-lucide="check" aria-hidden="true"></i><span data-i18n="about_f3">Doświadczenie SOKA-BAU</span></div>
+          <div class="f"><i data-lucide="check" aria-hidden="true"></i><span data-i18n="about_f4">DE · EN · PL · HR</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="leistungen" aria-labelledby="svc-heading">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow-c" data-i18n="svc_eyebrow">Usługi</span>
+      <h2 id="svc-heading">
+        <span data-i18n="svc_h2_a">Wszystko, czego potrzebują Twoje liczby.</span>
+        <span class="italic" data-i18n="svc_h2_b">Z jednej ręki.</span>
+      </h2>
+      <p data-i18n="svc_intro">Sześć kluczowych usług dla małych i średnich firm, zakładów rzemieślniczych i osób samozatrudnionych.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc">
+        <div class="ico-line"><i data-lucide="calculator" aria-hidden="true"></i></div>
+        <h3 data-i18n="svc1_t">Księgowość finansowa</h3>
+        <p data-i18n="svc1_s">Bieżąca księgowość zgodnie z DATEV.</p>
+        <ul>
+          <li data-i18n="svc1_l1">Ewidencja &amp; dekretacja</li>
+          <li data-i18n="svc1_l2">Deklaracje VAT</li>
+          <li data-i18n="svc1_l3">BWA &amp; zestawienia</li>
+        </ul>
+      </article>
+      <article class="svc">
+        <div class="ico-line"><i data-lucide="users" aria-hidden="true"></i></div>
+        <h3 data-i18n="svc2_t">Księgowość płacowa</h3>
+        <p data-i18n="svc2_s">Comiesięczne rozliczenia płac wraz ze wszystkimi zgłoszeniami.</p>
+        <ul>
+          <li data-i18n="svc2_l1">Listy płac &amp; ZUS</li>
+          <li data-i18n="svc2_l2">Podatek od wynagrodzeń</li>
+          <li data-i18n="svc2_l3">Zaświadczenia</li>
+        </ul>
+      </article>
+      <article class="svc">
+        <div class="ico-line"><i data-lucide="hard-hat" aria-hidden="true"></i></div>
+        <h3 data-i18n="svc3_t">Płace budowlane</h3>
+        <p data-i18n="svc3_s">Specjalizacja w budownictwie: SOKA-BAU, ULAK, opłata zimowa.</p>
+        <ul>
+          <li data-i18n="svc3_l1">Zgłoszenia SOKA-BAU</li>
+          <li data-i18n="svc3_l2">Płace taryfowe</li>
+          <li data-i18n="svc3_l3">Kasy socjalne</li>
+        </ul>
+      </article>
+      <article class="svc">
+        <div class="ico-line"><i data-lucide="file-text" aria-hidden="true"></i></div>
+        <h3 data-i18n="svc4_t">Księgowość przygotowawcza</h3>
+        <p data-i18n="svc4_s">Staranne przygotowanie dla doradcy podatkowego.</p>
+        <ul>
+          <li data-i18n="svc4_l1">Sortowanie dokumentów</li>
+          <li data-i18n="svc4_l2">Uzgadnianie kont</li>
+          <li data-i18n="svc4_l3">Przekazanie doradcy</li>
+        </ul>
+      </article>
+      <article class="svc">
+        <div class="ico-line"><i data-lucide="briefcase" aria-hidden="true"></i></div>
+        <h3 data-i18n="svc5_t">Usługi biurowe</h3>
+        <p data-i18n="svc5_s">Archiwum, korespondencja, monity – żebyś mógł skupić się na swojej działalności zamiast na papierach.</p>
+        <ul>
+          <li data-i18n="svc5_l1">Monity &amp; płatności</li>
+          <li data-i18n="svc5_l2">Archiwum &amp; korespondencja</li>
+          <li data-i18n="svc5_l3">Rozliczenia podróży</li>
+        </ul>
+      </article>
+      <article class="svc">
+        <div class="ico-line"><i data-lucide="message-circle" aria-hidden="true"></i></div>
+        <h3 data-i18n="svc6_t">Doradztwo</h3>
+        <p data-i18n="svc6_s">Osobista rozmowa o Twoich liczbach.</p>
+        <ul>
+          <li data-i18n="svc6_l1">Omówienie raportów</li>
+          <li data-i18n="svc6_l2">Optymalizacja procesów</li>
+          <li data-i18n="svc6_l3">Wielojęzycznie DE/EN/PL/HR</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUOTE BAND ============ -->
+<section class="quote-band" aria-label="Zitat">
+  <div class="bg" style="background-image:url('assets/img/hero/slide5-buero.jpg');" aria-hidden="true"></div>
+  <div class="quote-inner">
+    <div class="mark" aria-hidden="true">&ldquo;</div>
+    <blockquote data-i18n="quote_text">Księgowość to kwestia zaufania. U mnie wiesz, na czym stoisz – miesiąc po miesiącu.</blockquote>
+    <cite data-i18n="quote_author">Violetta Schröer · Specjalistka podatkowa (IHK)</cite>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" id="ablauf" aria-labelledby="proc-heading">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow-c" data-i18n="proc_eyebrow">Przebieg</span>
+      <h2 id="proc-heading">
+        <span data-i18n="proc_h2_a">Cztery kroki</span>
+        <span class="italic" data-i18n="proc_h2_b">do uporządkowanej księgowości.</span>
+      </h2>
+    </div>
+    <ol class="process-grid" style="list-style:none;padding:0;margin:60px 0 0;">
+      <li class="step">
+        <div class="num" aria-hidden="true">I</div>
+        <h3 data-i18n="step1_t">Poznanie</h3>
+        <p data-i18n="step1_s">Niezobowiązująca rozmowa – telefonicznie lub w Grasbrunn.</p>
+      </li>
+      <li class="step">
+        <div class="num" aria-hidden="true">II</div>
+        <h3 data-i18n="step2_t">Oferta</h3>
+        <p data-i18n="step2_s">Ryczałt o stałej cenie dopasowany do Twoich potrzeb – z góry wiesz, ile zapłacisz.</p>
+      </li>
+      <li class="step">
+        <div class="num" aria-hidden="true">III</div>
+        <h3 data-i18n="step3_t">Przekazanie</h3>
+        <p data-i18n="step3_s">Bezpieczne przekazanie dokumentów – cyfrowo lub klasycznie.</p>
+      </li>
+      <li class="step">
+        <div class="num" aria-hidden="true">IV</div>
+        <h3 data-i18n="step4_t">Stała opieka</h3>
+        <p data-i18n="step4_s">Comiesięczne raporty, zawsze dostępna do pytań.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FAQ (für GEO/AI-Suche) ============ -->
+<section class="faq" id="faq" aria-labelledby="faq-heading">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow-c" data-i18n="faq_eyebrow">FAQ</span>
+      <h2 id="faq-heading">
+        <span data-i18n="faq_h2_a">Jasne odpowiedzi</span>
+        <span class="italic" data-i18n="faq_h2_b">na typowe pytania.</span>
+      </h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary data-i18n="faq1_q">Jaka jest różnica między specjalistką podatkową a doradcą podatkowym?</summary>
+        <div class="answer" data-i18n="faq1_a">Krótko mówiąc: Przejmuję bieżącą księgowość, płace i wszystkie prace przygotowawcze – sprawozdanie roczne i końcowe doradztwo podatkowe przeprowadza Twój doradca podatkowy. Jest to jasno uregulowane prawnie (§ 6 StBerG) i dla wielu MŚP tańsze rozwiązanie.</div>
+      </details>
+      <details>
+        <summary data-i18n="faq2_q">Jakie usługi oferujecie konkretnie?</summary>
+        <div class="answer" data-i18n="faq2_a">Sześć kluczowych usług: księgowość finansowa (DATEV), księgowość płacowa ze wszystkimi zgłoszeniami SV, płace budowlane z SOKA-BAU, księgowość przygotowawcza, ogólne usługi biurowe oraz osobiste doradztwo po niemiecku, angielsku, polsku i chorwacku.</div>
+      </details>
+      <details>
+        <summary data-i18n="faq3_q">W jakich branżach jesteście wyspecjalizowani?</summary>
+        <div class="answer" data-i18n="faq3_a">Skupienie na małych i średnich firmach, zakładach rzemieślniczych i osobach samozatrudnionych w Monachium i okolicy. Szczególne doświadczenie w branży budowlanej z SOKA-BAU, ULAK i taryfowymi rozliczeniami płac.</div>
+      </details>
+      <details>
+        <summary data-i18n="faq4_q">Jaki region obsługujecie?</summary>
+        <div class="answer" data-i18n="faq4_a">Siedziba: Bretonischer Ring 18, 85630 Grasbrunn k. Monachium. Obsługujemy firmy w całym powiecie monachijskim. Spotkania na miejscu lub cyfrowo.</div>
+      </details>
+      <details>
+        <summary data-i18n="faq5_q">W jakich językach możemy się komunikować?</summary>
+        <div class="answer" data-i18n="faq5_a">Doradztwo i korespondencja możliwe są po niemiecku, angielsku, polsku i chorwacku.</div>
+      </details>
+      <details>
+        <summary data-i18n="faq6_q">Jak wygląda nasza współpraca?</summary>
+        <div class="answer" data-i18n="faq6_a">W czterech krokach: 1. Niezobowiązująca rozmowa wstępna, 2. Przejrzysta oferta ryczałtowa, 3. Bezpieczne przekazanie dokumentów, 4. Stała opieka z miesięcznymi raportami.</div>
+      </details>
+      <details>
+        <summary data-i18n="faq7_q">Jak mogę umówić spotkanie?</summary>
+        <div class="answer" data-i18n="faq7_a">Telefonicznie: +49 89 666 822 01 lub e-mailem: info@violetta-schroeer.de. Odpowiedź w ciągu jednego dnia roboczego.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="kontakt" aria-labelledby="contact-heading">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <span class="eyebrow-c" data-i18n="contact_eyebrow">Kontakt</span>
+        <h2 id="contact-heading">
+          <span data-i18n="contact_h2_a">Skontaktuj się.</span>
+          <span class="italic" data-i18n="contact_h2_b">Porozmawiajmy w spokoju.</span>
+        </h2>
+        <p class="lead" data-i18n="contact_intro">Wystarczy telefon lub krótki e-mail. Odezwę się w ciągu jednego dnia roboczego.</p>
+
+        <div class="contact-info">
+          <a href="tel:+498966682201" class="contact-row">
+            <div class="ico"><i data-lucide="phone" aria-hidden="true"></i></div>
+            <div>
+              <div class="lbl" data-i18n="contact_phone_lbl">Telefon</div>
+              <div class="val">+49 89 666 822 01</div>
+            </div>
+          </a>
+          <a href="mailto:info@violetta-schroeer.de" class="contact-row">
+            <div class="ico"><i data-lucide="mail" aria-hidden="true"></i></div>
+            <div>
+              <div class="lbl" data-i18n="contact_mail_lbl">E-mail</div>
+              <div class="val">info@violetta-schroeer.de</div>
+            </div>
+          </a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Bretonischer+Ring+18,+85630+Grasbrunn" target="_blank" rel="noopener" data-route="grasbrunn" class="contact-row">
+            <div class="ico"><i data-lucide="map-pin" aria-hidden="true"></i></div>
+            <div>
+              <div class="lbl" data-i18n="contact_addr_lbl">Adres</div>
+              <div class="val">Bretonischer Ring 18<br/>85630 Grasbrunn</div>
+              <div class="map-link-hint" data-i18n="map_link_hint">Wyznacz trasę →</div>
+            </div>
+          </a>
+          <div class="contact-row" style="cursor:default;">
+            <div class="ico"><i data-lucide="clock" aria-hidden="true"></i></div>
+            <div>
+              <div class="lbl" data-i18n="contact_hours_lbl">Godziny pracy</div>
+              <div class="val" data-i18n="contact_hours_val">Pn–Pt 09:00–17:00 · Wizyty po umówieniu</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-cta">
+          <a href="mailto:info@violetta-schroeer.de?subject=Anfrage%20Erstgespr%C3%A4ch" class="btn btn-primary">
+            <i data-lucide="send" aria-hidden="true"></i>
+            <span data-i18n="contact_cta_primary">Umów rozmowę wstępną</span>
+          </a>
+          <a href="tel:+498966682201" class="btn btn-outline">
+            <i data-lucide="phone" aria-hidden="true"></i>
+            <span data-i18n="contact_cta_secondary">Zadzwoń: +49 89 666 822 01</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="map-wrap" id="mapWrap" aria-label="Standort auf Karte">
+        <div class="map-consent" id="mapConsent">
+          <svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-7.5-7-12a7 7 0 1 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <h3 data-i18n="map_consent_title">Pokaż mapę</h3>
+          <p data-i18n="map_consent_text">Klikając „Załaduj mapę“ załadujesz Google Maps. Dane – w szczególności Twój adres IP – zostaną przesłane do Google.<a href="datenschutz.html#google-maps">Datenschutzerklärung</a>.</p>
+          <button type="button" class="btn btn-primary" id="loadMapBtn">
+            <i data-lucide="map-pin" aria-hidden="true"></i>
+            <span data-i18n="map_consent_btn">Załaduj mapę</span>
+          </button>
+          <p class="map-consent-hint">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Bretonischer+Ring+18,+85630+Grasbrunn" target="_blank" rel="noopener" data-i18n="map_consent_alt">Lub otwórz trasę w nowej karcie →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Sticky Floating CTAs + Scroll-to-Top (erscheinen wenn Hero verlassen wurde) -->
+<div class="floating-cta" id="floatingCta" aria-hidden="true">
+  <button type="button" class="float-btn float-top" id="scrollTopBtn" aria-label="Zum Seitenanfang">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+    <span class="tooltip" data-i18n="float_top_tip">Do góry</span>
+  </button>
+  <a href="tel:+498966682201" class="float-btn" aria-label="Anrufen +49 89 666 822 01">
+    <i data-lucide="phone" aria-hidden="true"></i>
+    <span class="tooltip" data-i18n="float_phone_tip">Zadzwoń</span>
+  </a>
+  <a href="mailto:info@violetta-schroeer.de" class="float-btn" aria-label="E-Mail an info@violetta-schroeer.de">
+    <i data-lucide="mail" aria-hidden="true"></i>
+    <span class="tooltip" data-i18n="float_mail_tip">Wyślij e-mail</span>
+  </a>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="name">Violetta Schröer</div>
+        <div class="tag" data-i18n="logo_tagline">Usługi biurowe</div>
+        <p data-i18n="foot_about">Certyfikowana specjalistka podatkowa (IHK) w Grasbrunn k. Monachium.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot_nav">Nawigacja</h4>
+        <ul>
+          <li><a href="#leistungen" data-i18n="nav_services">Usługi</a></li>
+          <li><a href="#ueber" data-i18n="nav_about">O mnie</a></li>
+          <li><a href="#ablauf" data-i18n="nav_process">Przebieg</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+          <li><a href="#kontakt" data-i18n="nav_contact">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot_contact">Kontakt</h4>
+        <ul>
+          <li><a href="tel:+498966682201">+49 89 666 822 01</a></li>
+          <li><a href="mailto:info@violetta-schroeer.de">info@violetta-schroeer.de</a></li>
+          <li>Bretonischer Ring 18</li>
+          <li>85630 Grasbrunn</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot_legal">Informacje prawne</h4>
+        <ul>
+          <li><a href="/impressum.html" data-i18n="foot_imprint">Impressum</a></li>
+          <li><a href="/datenschutz.html" data-i18n="foot_privacy">Polityka prywatności</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© <span id="yr">2026</span> Violetta Schröer · Office Dienstleistungen</div>
+      <div class="legal">
+        <a href="/impressum.html" data-i18n="foot_imprint">Impressum</a>
+        <a href="/datenschutz.html" data-i18n="foot_privacy">Polityka prywatności</a>
+      </div>
+      <div class="ci-note">CI 2026.01 · Grundke IT-Service · <span id="siteVer">v2.3.0</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Lenis: smooth scroll für Mausrad + Touch (lokal, kein CDN) -->
+<script src="/js/lenis.min.js" defer></script>
+<!-- Lucide Icons: lokal gehostet (DSGVO, kein CDN-Tracking) -->
+<script src="/js/lucide.min.js" defer></script>
+<script>
+/* ============================================================
+   i18n – DE / EN / PL / HR
+   ============================================================ */
+const translations = {
+  de: {
+    skip_link:"Zum Hauptinhalt springen",
+    topbar_hours:"Mo–Fr 09:00–17:00",
+    logo_tagline:"Office Dienstleistungen",
+    nav_services:"Leistungen", nav_about:"Über mich",
+    nav_process:"Ablauf", nav_faq:"FAQ", nav_contact:"Kontakt", nav_cta:"Termin anfragen",
+    lang_label:"Sprache wählen",
+    hero1_h1_a:"Wir sprechen", hero1_h1_b:"Ihre Sprache.",
+    hero1_sub:"Buchhaltung, Lohn und Baulöhne in vier Sprachen – DE, EN, PL, HR. Seit über 20 Jahren für Handwerk und Mittelstand im Raum München.",
+    hero1_lang_hint:"Sprache oben rechts wählen",
+    hero2_eyebrow:"Finanzbuchhaltung",
+    hero2_h1_a:"Saubere Bücher.", hero2_h1_b:"Klare Auswertungen.",
+    hero2_sub:"DATEV-Standard, monatliche BWA und USt-Voranmeldungen – pünktlich und nachvollziehbar.",
+    hero3_eyebrow:"Lohn & Baulöhne",
+    hero3_h1_a:"Lohnabrechnung.", hero3_h1_b:"Pünktlich. Auch beim Bau.",
+    hero3_sub:"Spezialisiert auf SOKA-BAU, Tariflöhne und alle SV-Meldungen – Monat für Monat verlässlich.",
+    hero4_eyebrow:"Persönlich & mehrsprachig",
+    hero4_h1_a:"Eine Ansprechpartnerin.", hero4_h1_b:"Vier Sprachen.",
+    hero4_sub:"DE · EN · PL · HR – Verständigung ohne Reibung. Direkt, greifbar, ohne Callcenter.",
+    hero5_eyebrow:"Grasbrunn b. München",
+    hero5_h1_a:"Vor Ort verankert.", hero5_h1_b:"Digital aufgestellt.",
+    hero5_sub:"Persönlicher Termin in Grasbrunn oder digitale Belegübergabe – Sie entscheiden, was zu Ihrem Alltag passt.",
+    hero_cta_services:"Leistungen entdecken", hero_cta_contact:"Termin vereinbaren",
+    hero_cta_about:"Mehr über mich",
+    cta_eyebrow:"Direkter Draht",
+    cta_h_a:"Sprechen Sie direkt", cta_h_b:"mit mir.",
+    cta_sub:"Erstgespräch unverbindlich – Antwort innerhalb eines Werktags.",
+    cta_phone_lbl:"Telefon", cta_phone_hint:"Mo–Fr 09:00–17:00",
+    cta_mail_lbl:"E-Mail",   cta_mail_hint:"Antwort binnen 1 Werktag",
+    trust1:"Steuerfachwirtin (IHK)", trust2:"DATEV-zertifiziert",
+    trust3:"SOKA-BAU erfahren", trust4:"DE · EN · PL · HR", trust5:"DSGVO-konform",
+    usp_eyebrow:"Was Sie erwartet",
+    usp_h2_a:"Mehr als nur Buchungen.", usp_h2_b:"Ein verlässlicher Partner.",
+    usp1_t:"20 Jahre Praxis",  usp1_s:"Fibu, Lohn und Baulöhne aus einer Hand – seit 2003 für KMU im Raum München.",
+    usp2_t:"Digitale Prozesse",      usp2_s:"DATEV-Standard. Belege digital. Auswertungen jederzeit.",
+    usp3_t:"Persönlicher Kontakt",   usp3_s:"Eine Ansprechpartnerin – direkt, greifbar, ohne Umwege.",
+    usp4_t:"Mehrsprachig",           usp4_s:"DE · EN · PL · HR – Verständigung ohne Reibung.",
+    about_eyebrow:"Über mich",
+    about_h2_a:"Über Violetta Schröer.", about_h2_b:"Zwei Jahrzehnte in Zahlen zuhause.",
+    about_p1:"Seit 2003 begleite ich Unternehmer:innen, Handwerksbetriebe und Selbstständige rund um München bei allen Fragen der laufenden Buchhaltung und Lohnabrechnung. Als geprüfte Steuerfachwirtin (IHK) verbinde ich präzises Fachwissen mit einem ruhigen, persönlichen Stil – auf Basis aktueller Gesetzeslage und digitaler Prozesse.",
+    about_p2:"Ich erfasse Belege sauber, stimme Konten ab, rechne Löhne pünktlich ab und erkläre Ihre Auswertungen so, dass Sie sie verstehen. Bauunternehmen unterstütze ich bei SOKA-BAU und Tariflohnfragen, Selbstständigen helfe ich, ihre Zahlen jederzeit im Griff zu haben.",
+    about_p3:"Meine Arbeitsweise ist klar: Ich höre zu, prüfe sorgfältig, halte Fristen ein – und bleibe verschwiegen. Keine Standardpakete, keine versteckten Aufschläge – nur saubere Arbeit zu einem klaren Pauschalpreis.",
+    about_f1:"Steuerfachwirtin (IHK)", about_f2:"DATEV-zertifiziert",
+    about_f3:"SOKA-BAU erfahren", about_f4:"DE · EN · PL · HR",
+    svc_eyebrow:"Leistungen",
+    svc_h2_a:"Alles, was Ihre Zahlen brauchen.", svc_h2_b:"Aus einer Hand.",
+    svc_intro:"Sechs Kernleistungen für kleine und mittelständische Unternehmen, Handwerksbetriebe und Selbstständige in München und Umgebung.",
+    svc1_t:"Finanzbuchhaltung", svc1_s:"Laufende Buchführung nach DATEV-Standard. Belege erfassen, Konten abstimmen, Auswertungen liefern.",
+    svc1_l1:"Belegerfassung & Kontierung", svc1_l2:"USt-Voranmeldung", svc1_l3:"BWA & Summen-Salden",
+    svc2_t:"Lohnbuchhaltung",   svc2_s:"Monatliche Lohn- und Gehaltsabrechnungen inklusive aller Meldungen an Krankenkassen und Finanzamt.",
+    svc2_l1:"Abrechnungen & SV-Meldungen", svc2_l2:"Lohnsteuer-Anmeldung", svc2_l3:"Bescheinigungswesen",
+    svc3_t:"Baulöhne",          svc3_s:"Spezialisiert auf Bau- und Handwerksbranche: SOKA-BAU, ULAK, Winterbau-Umlage – alles korrekt abgerechnet.",
+    svc3_l1:"SOKA-BAU Meldungen", svc3_l2:"Tariflöhne & Zuschläge", svc3_l3:"Bauarbeiter-Sozialkassen",
+    svc4_t:"Vorbereitende Buchhaltung", svc4_s:"Saubere Vorbereitung für Ihren Steuerberater – damit der Jahresabschluss schnell und ohne Rückfragen läuft.",
+    svc4_l1:"Belege sortieren & vorkontieren", svc4_l2:"Konten abstimmen", svc4_l3:"Übergabe an den StB",
+    svc5_t:"Büroservice",       svc5_s:"Ablage, Schriftverkehr, Mahnwesen – damit Sie sich auf Ihr Kerngeschäft konzentrieren können statt auf Papierkram.",
+    svc5_l1:"Mahnwesen & Zahlungsverkehr", svc5_l2:"Ablage & Korrespondenz", svc5_l3:"Reisekosten-Abrechnung",
+    svc6_t:"Beratung",          svc6_s:"Persönliches Gespräch zu Ihren Zahlen. Verständlich erklärt – ohne Fachchinesisch.",
+    svc6_l1:"Auswertungen besprechen", svc6_l2:"Prozesse optimieren", svc6_l3:"Mehrsprachig DE/EN/PL/HR",
+    quote_text:"Buchhaltung ist Vertrauenssache. Bei mir wissen Sie, woran Sie sind – Monat für Monat.",
+    quote_author:"Violetta Schröer · Steuerfachwirtin (IHK)",
+    proc_eyebrow:"Ablauf",
+    proc_h2_a:"Vier Schritte", proc_h2_b:"zur sauberen Buchhaltung.",
+    step1_t:"Kennenlernen", step1_s:"Unverbindliches Gespräch – telefonisch oder vor Ort in Grasbrunn.",
+    step2_t:"Angebot",      step2_s:"Festpreis-Pauschale auf Ihren Bedarf zugeschnitten – Sie wissen vorher, was es kostet.",
+    step3_t:"Übergabe",     step3_s:"Sichere Belegübergabe – digital oder klassisch im Ordner.",
+    step4_t:"Laufende Betreuung", step4_s:"Monatliche Auswertungen, jederzeit erreichbar bei Fragen.",
+    faq_eyebrow:"Häufige Fragen",
+    faq_h2_a:"Klare Antworten", faq_h2_b:"auf typische Fragen.",
+    faq1_q:"Was unterscheidet eine Steuerfachwirtin von einem Steuerberater?",
+    faq1_a:"Kurz gesagt: Ich übernehme Ihre laufende Buchhaltung, Lohnabrechnung und alle Vorbereitungsarbeiten – den Jahresabschluss und die finale Steuerberatung übernimmt Ihr Steuerberater. Das ist gesetzlich klar geregelt (§ 6 StBerG) und für viele KMU die kostengünstigere Lösung.",
+    faq2_q:"Welche Leistungen bieten Sie konkret an?",
+    faq2_a:"Sechs Kernleistungen: Finanzbuchhaltung (DATEV), Lohnbuchhaltung mit allen SV-Meldungen, Baulöhne mit SOKA-BAU, vorbereitende Buchhaltung für den Steuerberater, allgemeiner Büroservice (Mahnwesen, Korrespondenz, Reisekosten) sowie persönliche Beratung in Deutsch, Englisch, Polnisch und Kroatisch.",
+    faq3_q:"Für welche Branchen sind Sie besonders spezialisiert?",
+    faq3_a:"Schwerpunkt sind kleine und mittelständische Unternehmen, Handwerksbetriebe und Selbstständige in München und Umgebung. Besondere Erfahrung in der Bau- und Handwerksbranche mit SOKA-BAU, ULAK und tariflichen Lohnabrechnungen.",
+    faq4_q:"Welche Region wird betreut?",
+    faq4_a:"Standort ist Bretonischer Ring 18, 85630 Grasbrunn bei München. Betreut werden Unternehmen in Grasbrunn, München, Haar, Vaterstetten, Putzbrunn, Ottobrunn und im gesamten Landkreis München. Termine vor Ort oder digital möglich.",
+    faq5_q:"In welchen Sprachen können wir kommunizieren?",
+    faq5_a:"Beratung und Korrespondenz sind möglich in Deutsch, Englisch, Polnisch und Kroatisch. Damit können auch Mitarbeitende und Geschäftspartner in ihrer Muttersprache betreut werden.",
+    faq6_q:"Wie läuft die Zusammenarbeit ab?",
+    faq6_a:"In vier Schritten: 1. Unverbindliches Kennenlerngespräch (telefonisch oder vor Ort), 2. Transparentes Pauschalangebot auf Bedarf zugeschnitten, 3. Sichere Belegübergabe digital oder im Ordner, 4. Laufende Betreuung mit monatlichen Auswertungen.",
+    faq7_q:"Wie kann ich einen Termin vereinbaren?",
+    faq7_a:"Per Telefon unter +49 89 666 822 01 oder per E-Mail an info@violetta-schroeer.de. Rückmeldung erfolgt innerhalb eines Werktags. Sprechzeiten: Montag bis Freitag 09:00–17:00 Uhr.",
+    contact_eyebrow:"Kontakt",
+    contact_h2_a:"Jetzt kontaktieren.", contact_h2_b:"In Ruhe sprechen.",
+    contact_intro:"Ein Anruf oder eine kurze Mail genügen. Ich melde mich innerhalb eines Werktags zurück und wir vereinbaren ein unverbindliches Erstgespräch.",
+    contact_phone_lbl:"Telefon", contact_mail_lbl:"E-Mail",
+    contact_addr_lbl:"Adresse",  contact_hours_lbl:"Sprechzeiten",
+    contact_hours_val:"Mo–Fr 09:00–17:00 · Termine nach Vereinbarung",
+    contact_cta_primary:"Erstgespräch anfragen", contact_cta_secondary:"Jetzt anrufen: 089 666 822 01",
+    map_link_hint:"Route berechnen →",
+    foot_about:"Steuerfachwirtin (IHK) in Grasbrunn bei München. Buchhaltung, Lohn, Baulöhne & Büroservice – persönlich und diskret.",
+    foot_nav:"Navigation", foot_contact:"Kontakt", foot_legal:"Rechtliches",
+    foot_imprint:"Impressum", foot_privacy:"Datenschutz",
+    map_consent_title:"Karte anzeigen",
+    map_consent_text:"Mit Klick auf „Karte laden“ wird Google Maps geladen. Dabei werden Daten – insbesondere Ihre IP-Adresse – an Google übertragen.",
+    map_consent_btn:"Karte laden",
+    map_consent_alt:"Oder Route in neuem Tab öffnen →",
+    float_phone_tip:"Anrufen", float_mail_tip:"E-Mail schreiben",
+    float_top_tip:"Nach oben"
+  },
+  en: {
+    skip_link:"Skip to main content",
+    topbar_hours:"Mon–Fri 9:00 am–5:00 pm",
+    logo_tagline:"Office Services",
+    nav_services:"Services", nav_about:"About", nav_process:"Process",
+    nav_faq:"FAQ", nav_contact:"Contact", nav_cta:"Book an appointment",
+    lang_label:"Choose language",
+    hero1_h1_a:"We speak", hero1_h1_b:"your language.",
+    hero1_sub:"Accounting, payroll and construction wages in four languages – DE, EN, PL, HR. Trusted by trades and SMBs in the Munich region for over 20 years.",
+    hero1_lang_hint:"Choose your language top right",
+    hero2_eyebrow:"Financial accounting",
+    hero2_h1_a:"Clean books.", hero2_h1_b:"Clear reports.",
+    hero2_sub:"DATEV standard, monthly BWA and VAT advance returns – on time and traceable.",
+    hero3_eyebrow:"Payroll & construction wages",
+    hero3_h1_a:"Payroll.", hero3_h1_b:"On time. Even on construction sites.",
+    hero3_sub:"Specialised in SOKA-BAU, wage scales and all social security filings – month after month.",
+    hero4_eyebrow:"Personal & multilingual",
+    hero4_h1_a:"One contact person.", hero4_h1_b:"Four languages.",
+    hero4_sub:"DE · EN · PL · HR – communication without friction. Direct, reachable, no call centre.",
+    hero5_eyebrow:"Grasbrunn near Munich",
+    hero5_h1_a:"Locally rooted.", hero5_h1_b:"Digitally set up.",
+    hero5_sub:"In-person meeting in Grasbrunn or digital document hand-over – you decide what fits your day.",
+    hero_cta_services:"Explore services", hero_cta_contact:"Schedule appointment",
+    hero_cta_about:"More about me",
+    cta_eyebrow:"Direct line",
+    cta_h_a:"Talk directly", cta_h_b:"to me.",
+    cta_sub:"No-obligation first call – reply within one business day.",
+    cta_phone_lbl:"Phone", cta_phone_hint:"Mon–Fri 9 am–5 pm",
+    cta_mail_lbl:"E-mail", cta_mail_hint:"Reply within 1 business day",
+    trust1:"Tax Specialist (IHK)", trust2:"DATEV certified",
+    trust3:"SOKA-BAU experienced", trust4:"DE · EN · PL · HR", trust5:"GDPR compliant",
+    usp_eyebrow:"What to expect",
+    usp_h2_a:"More than just bookings.", usp_h2_b:"A reliable partner.",
+    usp1_t:"20 years of practice", usp1_s:"Bookkeeping, payroll and construction wages – since 2003 for SMBs in the Munich area.",
+    usp2_t:"Digital processes",   usp2_s:"DATEV standard. Receipts digitised. Reports anytime.",
+    usp3_t:"Personal contact",    usp3_s:"One contact person – direct, reachable, no detours.",
+    usp4_t:"Multilingual",        usp4_s:"DE · EN · PL · HR – communication without friction.",
+    about_eyebrow:"About me",
+    about_h2_a:"About Violetta Schröer.", about_h2_b:"Two decades at home in numbers.",
+    about_p1:"Since 2003 I have supported entrepreneurs, trades and self-employed professionals in and around Munich with all questions of ongoing accounting and payroll. As a certified tax specialist (IHK) I combine precise expertise with a calm, personal style – always grounded in current law and digital processes.",
+    about_p2:"I record receipts cleanly, reconcile accounts, run payroll on time, and explain your reports so that you actually understand them. I support construction firms with SOKA-BAU and wage-scale questions, and help self-employed professionals stay on top of their numbers.",
+    about_p3:"My way of working is clear: I listen, I check carefully, I meet deadlines – and I stay discreet. No standard packages, no hidden fees – just clean work at a clear flat fee.",
+    about_f1:"Tax Specialist (IHK)", about_f2:"DATEV certified",
+    about_f3:"SOKA-BAU experienced", about_f4:"DE · EN · PL · HR",
+    svc_eyebrow:"Services",
+    svc_h2_a:"Everything your numbers need.", svc_h2_b:"From one trusted source.",
+    svc_intro:"Six core services for small and medium businesses, trades, and self-employed professionals in Munich and the surrounding area.",
+    svc1_t:"Financial accounting", svc1_s:"Ongoing bookkeeping to DATEV standards. Recording receipts, reconciling accounts, delivering reports.",
+    svc1_l1:"Receipt entry & coding", svc1_l2:"VAT advance returns", svc1_l3:"BWA & trial balances",
+    svc2_t:"Payroll", svc2_s:"Monthly payroll including all reports to health insurance funds and the tax office.",
+    svc2_l1:"Payslips & social security filings", svc2_l2:"Payroll tax filing", svc2_l3:"Certificates",
+    svc3_t:"Construction wages", svc3_s:"Specialised in construction and trades: SOKA-BAU, ULAK, winter construction levy – billed correctly.",
+    svc3_l1:"SOKA-BAU filings", svc3_l2:"Wage scales & bonuses", svc3_l3:"Construction social funds",
+    svc4_t:"Pre-accounting", svc4_s:"Clean preparation for your tax advisor – so the annual statement runs fast and without queries.",
+    svc4_l1:"Sort & pre-code receipts", svc4_l2:"Reconcile accounts", svc4_l3:"Hand-over to advisor",
+    svc5_t:"Office services", svc5_s:"Filing, correspondence, dunning – so you can focus on your core business instead of paperwork.",
+    svc5_l1:"Dunning & payments", svc5_l2:"Filing & correspondence", svc5_l3:"Travel expenses",
+    svc6_t:"Consulting", svc6_s:"A personal conversation about your numbers. Explained clearly – no jargon.",
+    svc6_l1:"Discuss reports", svc6_l2:"Optimise processes", svc6_l3:"Multilingual DE/EN/PL/HR",
+    quote_text:"Bookkeeping is a matter of trust. With me, you know where you stand – month after month.",
+    quote_author:"Violetta Schröer · Tax Specialist (IHK)",
+    proc_eyebrow:"Process",
+    proc_h2_a:"Four steps", proc_h2_b:"to clean bookkeeping.",
+    step1_t:"Get acquainted", step1_s:"A no-obligation conversation – by phone or in Grasbrunn.",
+    step2_t:"Proposal",       step2_s:"Fixed-price flat fee tailored to your needs – you know what it costs upfront.",
+    step3_t:"Hand-over",      step3_s:"Secure document hand-over – digital or in a classic folder.",
+    step4_t:"Ongoing care",   step4_s:"Monthly reports, always reachable for questions.",
+    faq_eyebrow:"FAQ",
+    faq_h2_a:"Clear answers", faq_h2_b:"to common questions.",
+    faq1_q:"What is the difference between a tax specialist and a tax advisor?",
+    faq1_a:"In short: I handle your ongoing bookkeeping, payroll and all preparatory work – the annual statement and final tax advice are handled by your tax advisor. This is clearly regulated by law (§ 6 StBerG) and for many SMBs the more cost-effective solution.",
+    faq2_q:"What services do you offer in detail?",
+    faq2_a:"Six core services: financial accounting (DATEV), payroll with all social-security filings, construction wages with SOKA-BAU, pre-accounting for the tax advisor, general office services (dunning, correspondence, travel expenses) and personal consulting in German, English, Polish and Croatian.",
+    faq3_q:"Which industries do you specialise in?",
+    faq3_a:"Focus on small and medium businesses, trades and self-employed professionals in Munich and surroundings. Particular experience in construction and trades with SOKA-BAU, ULAK and tariff wage accounting.",
+    faq4_q:"Which region do you cover?",
+    faq4_a:"Location is Bretonischer Ring 18, 85630 Grasbrunn near Munich. Clients in Grasbrunn, Munich, Haar, Vaterstetten, Putzbrunn, Ottobrunn and the entire Munich district are served. On-site or digital appointments possible.",
+    faq5_q:"Which languages can we communicate in?",
+    faq5_a:"Consulting and correspondence are possible in German, English, Polish and Croatian – so employees and business partners can be served in their native language too.",
+    faq6_q:"How does our cooperation work?",
+    faq6_a:"In four steps: 1. No-obligation introductory call (phone or on-site), 2. Transparent flat-fee proposal tailored to your needs, 3. Secure document hand-over digital or in a folder, 4. Ongoing care with monthly reports.",
+    faq7_q:"How can I schedule an appointment?",
+    faq7_a:"By phone at +49 89 666 822 01 or by email to info@violetta-schroeer.de. Reply within one business day. Office hours: Monday to Friday 9 am to 5 pm.",
+    contact_eyebrow:"Contact",
+    contact_h2_a:"Get in touch.", contact_h2_b:"Talk it through calmly.",
+    contact_intro:"A call or a short e-mail is enough. I'll get back to you within one business day and we'll arrange a no-obligation first meeting.",
+    contact_phone_lbl:"Phone", contact_mail_lbl:"E-mail",
+    contact_addr_lbl:"Address", contact_hours_lbl:"Hours",
+    contact_hours_val:"Mon–Fri 9 am–5 pm · By appointment",
+    contact_cta_primary:"Request a first call", contact_cta_secondary:"Call now: +49 89 666 822 01",
+    map_link_hint:"Get directions →",
+    foot_about:"Certified Tax Specialist (IHK) in Grasbrunn near Munich. Accounting, payroll, construction wages & office services – personal and discreet.",
+    foot_nav:"Navigation", foot_contact:"Contact", foot_legal:"Legal",
+    foot_imprint:"Imprint", foot_privacy:"Privacy",
+    map_consent_title:"Show map",
+    map_consent_text:"Clicking “Load map” will load Google Maps. Data – including your IP address – will be transmitted to Google.",
+    map_consent_btn:"Load map",
+    map_consent_alt:"Or open directions in a new tab →",
+    float_phone_tip:"Call now", float_mail_tip:"Send e-mail",
+    float_top_tip:"To top"
+  },
+  pl: {
+    skip_link:"Przejdź do treści głównej",
+    topbar_hours:"Pn–Pt 09:00–17:00",
+    logo_tagline:"Usługi biurowe",
+    nav_services:"Usługi", nav_about:"O mnie", nav_process:"Przebieg",
+    nav_faq:"FAQ", nav_contact:"Kontakt", nav_cta:"Umów spotkanie",
+    lang_label:"Wybierz język",
+    hero1_h1_a:"Mówimy", hero1_h1_b:"Twoim językiem.",
+    hero1_sub:"Księgowość, płace i płace budowlane w czterech językach – DE, EN, PL, HR. Od ponad 20 lat dla rzemieślników i MŚP w Monachium i okolicy.",
+    hero1_lang_hint:"Wybierz język w prawym górnym rogu",
+    hero2_eyebrow:"Księgowość finansowa",
+    hero2_h1_a:"Czyste księgi.", hero2_h1_b:"Klarowne raporty.",
+    hero2_sub:"Standard DATEV, miesięczne BWA i deklaracje VAT – terminowo i przejrzyście.",
+    hero3_eyebrow:"Płace i płace budowlane",
+    hero3_h1_a:"Rozliczenia płac.", hero3_h1_b:"Punktualnie. Także w budownictwie.",
+    hero3_sub:"Specjalizacja: SOKA-BAU, płace taryfowe, wszystkie zgłoszenia ZUS – miesiąc po miesiącu.",
+    hero4_eyebrow:"Osobiście i wielojęzycznie",
+    hero4_h1_a:"Jedna osoba kontaktowa.", hero4_h1_b:"Cztery języki.",
+    hero4_sub:"DE · EN · PL · HR – komunikacja bez tarć. Bezpośrednio, bez call center.",
+    hero5_eyebrow:"Grasbrunn k. Monachium",
+    hero5_h1_a:"Zakorzenione lokalnie.", hero5_h1_b:"Cyfrowo zorganizowane.",
+    hero5_sub:"Osobiste spotkanie w Grasbrunn lub cyfrowe przekazanie dokumentów – Ty decydujesz, co pasuje do Twojego dnia.",
+    hero_cta_services:"Zobacz usługi", hero_cta_contact:"Umów termin",
+    hero_cta_about:"Więcej o mnie",
+    cta_eyebrow:"Bezpośredni kontakt",
+    cta_h_a:"Rozmawiaj bezpośrednio", cta_h_b:"ze mną.",
+    cta_sub:"Niezobowiązująca rozmowa – odpowiedź w ciągu jednego dnia roboczego.",
+    cta_phone_lbl:"Telefon", cta_phone_hint:"Pn–Pt 09:00–17:00",
+    cta_mail_lbl:"E-mail",   cta_mail_hint:"Odpowiedź w ciągu 1 dnia roboczego",
+    trust1:"Specjalistka podatkowa (IHK)", trust2:"Certyfikat DATEV",
+    trust3:"Doświadczenie SOKA-BAU", trust4:"DE · EN · PL · HR", trust5:"Zgodność z RODO",
+    usp_eyebrow:"Czego się spodziewać",
+    usp_h2_a:"Coś więcej niż księgowanie.", usp_h2_b:"Niezawodny partner.",
+    usp1_t:"20 lat praktyki",   usp1_s:"Księgowość, płace i płace budowlane – od 2003 dla MŚP w okolicy Monachium.",
+    usp2_t:"Procesy cyfrowe",        usp2_s:"DATEV. Dokumenty cyfrowo. Raporty zawsze dostępne.",
+    usp3_t:"Osobisty kontakt",       usp3_s:"Jedna osoba kontaktowa – bezpośrednio, bez zbędnych objazdów.",
+    usp4_t:"Wielojęzycznie",         usp4_s:"DE · EN · PL · HR – komunikacja bez tarć.",
+    about_eyebrow:"O mnie",
+    about_h2_a:"O Violetcie Schröer.", about_h2_b:"Dwie dekady w świecie liczb.",
+    about_p1:"Od 2003 roku wspieram przedsiębiorców, zakłady rzemieślnicze i osoby samozatrudnione w Monachium i okolicy we wszystkich kwestiach bieżącej księgowości i płac.",
+    about_p2:"Starannie ewidencjonuję dokumenty, uzgadniam konta, rozliczam płace na czas i wyjaśniam raporty tak, byś je rozumiał.",
+    about_p3:"Mój sposób pracy jest jasny: słucham, sprawdzam dokładnie, dotrzymuję terminów – i zachowuję dyskrecję. Bez standardowych pakietów, bez ukrytych dopłat – tylko rzetelna praca w przejrzystej cenie ryczałtowej.",
+    about_f1:"Specjalistka podatkowa (IHK)", about_f2:"Certyfikat DATEV",
+    about_f3:"Doświadczenie SOKA-BAU", about_f4:"DE · EN · PL · HR",
+    svc_eyebrow:"Usługi",
+    svc_h2_a:"Wszystko, czego potrzebują Twoje liczby.", svc_h2_b:"Z jednej ręki.",
+    svc_intro:"Sześć kluczowych usług dla małych i średnich firm, zakładów rzemieślniczych i osób samozatrudnionych.",
+    svc1_t:"Księgowość finansowa", svc1_s:"Bieżąca księgowość zgodnie z DATEV.",
+    svc1_l1:"Ewidencja & dekretacja", svc1_l2:"Deklaracje VAT", svc1_l3:"BWA & zestawienia",
+    svc2_t:"Księgowość płacowa", svc2_s:"Comiesięczne rozliczenia płac wraz ze wszystkimi zgłoszeniami.",
+    svc2_l1:"Listy płac & ZUS", svc2_l2:"Podatek od wynagrodzeń", svc2_l3:"Zaświadczenia",
+    svc3_t:"Płace budowlane", svc3_s:"Specjalizacja w budownictwie: SOKA-BAU, ULAK, opłata zimowa.",
+    svc3_l1:"Zgłoszenia SOKA-BAU", svc3_l2:"Płace taryfowe", svc3_l3:"Kasy socjalne",
+    svc4_t:"Księgowość przygotowawcza", svc4_s:"Staranne przygotowanie dla doradcy podatkowego.",
+    svc4_l1:"Sortowanie dokumentów", svc4_l2:"Uzgadnianie kont", svc4_l3:"Przekazanie doradcy",
+    svc5_t:"Usługi biurowe", svc5_s:"Archiwum, korespondencja, monity – żebyś mógł skupić się na swojej działalności zamiast na papierach.",
+    svc5_l1:"Monity & płatności", svc5_l2:"Archiwum & korespondencja", svc5_l3:"Rozliczenia podróży",
+    svc6_t:"Doradztwo", svc6_s:"Osobista rozmowa o Twoich liczbach.",
+    svc6_l1:"Omówienie raportów", svc6_l2:"Optymalizacja procesów", svc6_l3:"Wielojęzycznie DE/EN/PL/HR",
+    quote_text:"Księgowość to kwestia zaufania. U mnie wiesz, na czym stoisz – miesiąc po miesiącu.",
+    quote_author:"Violetta Schröer · Specjalistka podatkowa (IHK)",
+    proc_eyebrow:"Przebieg",
+    proc_h2_a:"Cztery kroki", proc_h2_b:"do uporządkowanej księgowości.",
+    step1_t:"Poznanie", step1_s:"Niezobowiązująca rozmowa – telefonicznie lub w Grasbrunn.",
+    step2_t:"Oferta", step2_s:"Ryczałt o stałej cenie dopasowany do Twoich potrzeb – z góry wiesz, ile zapłacisz.",
+    step3_t:"Przekazanie", step3_s:"Bezpieczne przekazanie dokumentów – cyfrowo lub klasycznie.",
+    step4_t:"Stała opieka", step4_s:"Comiesięczne raporty, zawsze dostępna do pytań.",
+    faq_eyebrow:"FAQ",
+    faq_h2_a:"Jasne odpowiedzi", faq_h2_b:"na typowe pytania.",
+    faq1_q:"Jaka jest różnica między specjalistką podatkową a doradcą podatkowym?",
+    faq1_a:"Krótko mówiąc: Przejmuję bieżącą księgowość, płace i wszystkie prace przygotowawcze – sprawozdanie roczne i końcowe doradztwo podatkowe przeprowadza Twój doradca podatkowy. Jest to jasno uregulowane prawnie (§ 6 StBerG) i dla wielu MŚP tańsze rozwiązanie.",
+    faq2_q:"Jakie usługi oferujecie konkretnie?",
+    faq2_a:"Sześć kluczowych usług: księgowość finansowa (DATEV), księgowość płacowa ze wszystkimi zgłoszeniami SV, płace budowlane z SOKA-BAU, księgowość przygotowawcza, ogólne usługi biurowe oraz osobiste doradztwo po niemiecku, angielsku, polsku i chorwacku.",
+    faq3_q:"W jakich branżach jesteście wyspecjalizowani?",
+    faq3_a:"Skupienie na małych i średnich firmach, zakładach rzemieślniczych i osobach samozatrudnionych w Monachium i okolicy. Szczególne doświadczenie w branży budowlanej z SOKA-BAU, ULAK i taryfowymi rozliczeniami płac.",
+    faq4_q:"Jaki region obsługujecie?",
+    faq4_a:"Siedziba: Bretonischer Ring 18, 85630 Grasbrunn k. Monachium. Obsługujemy firmy w całym powiecie monachijskim. Spotkania na miejscu lub cyfrowo.",
+    faq5_q:"W jakich językach możemy się komunikować?",
+    faq5_a:"Doradztwo i korespondencja możliwe są po niemiecku, angielsku, polsku i chorwacku.",
+    faq6_q:"Jak wygląda nasza współpraca?",
+    faq6_a:"W czterech krokach: 1. Niezobowiązująca rozmowa wstępna, 2. Przejrzysta oferta ryczałtowa, 3. Bezpieczne przekazanie dokumentów, 4. Stała opieka z miesięcznymi raportami.",
+    faq7_q:"Jak mogę umówić spotkanie?",
+    faq7_a:"Telefonicznie: +49 89 666 822 01 lub e-mailem: info@violetta-schroeer.de. Odpowiedź w ciągu jednego dnia roboczego.",
+    contact_eyebrow:"Kontakt",
+    contact_h2_a:"Skontaktuj się.", contact_h2_b:"Porozmawiajmy w spokoju.",
+    contact_intro:"Wystarczy telefon lub krótki e-mail. Odezwę się w ciągu jednego dnia roboczego.",
+    contact_phone_lbl:"Telefon", contact_mail_lbl:"E-mail",
+    contact_addr_lbl:"Adres", contact_hours_lbl:"Godziny pracy",
+    contact_hours_val:"Pn–Pt 09:00–17:00 · Wizyty po umówieniu",
+    contact_cta_primary:"Umów rozmowę wstępną", contact_cta_secondary:"Zadzwoń: +49 89 666 822 01",
+    map_link_hint:"Wyznacz trasę →",
+    foot_about:"Certyfikowana specjalistka podatkowa (IHK) w Grasbrunn k. Monachium.",
+    foot_nav:"Nawigacja", foot_contact:"Kontakt", foot_legal:"Informacje prawne",
+    foot_imprint:"Impressum", foot_privacy:"Polityka prywatności",
+    map_consent_title:"Pokaż mapę",
+    map_consent_text:"Klikając „Załaduj mapę“ załadujesz Google Maps. Dane – w szczególności Twój adres IP – zostaną przesłane do Google.",
+    map_consent_btn:"Załaduj mapę",
+    map_consent_alt:"Lub otwórz trasę w nowej karcie →",
+    float_phone_tip:"Zadzwoń", float_mail_tip:"Wyślij e-mail",
+    float_top_tip:"Do góry"
+  },
+  hr: {
+    skip_link:"Preskoči na glavni sadržaj",
+    topbar_hours:"Pon–Pet 09:00–17:00",
+    logo_tagline:"Uredske usluge",
+    nav_services:"Usluge", nav_about:"O meni", nav_process:"Tijek",
+    nav_faq:"FAQ", nav_contact:"Kontakt", nav_cta:"Dogovori termin",
+    lang_label:"Odaberi jezik",
+    hero1_h1_a:"Govorimo", hero1_h1_b:"Vaš jezik.",
+    hero1_sub:"Knjigovodstvo, plaće i građevinske plaće na četiri jezika – DE, EN, PL, HR. Više od 20 godina za obrte i MSP u regiji München.",
+    hero1_lang_hint:"Odaberite jezik gore desno",
+    hero2_eyebrow:"Financijsko knjigovodstvo",
+    hero2_h1_a:"Čiste knjige.", hero2_h1_b:"Jasni izvještaji.",
+    hero2_sub:"DATEV standard, mjesečni BWA i PDV prijave – na vrijeme i pregledno.",
+    hero3_eyebrow:"Plaće i građevinske plaće",
+    hero3_h1_a:"Obračun plaća.", hero3_h1_b:"Točno. I u građevinarstvu.",
+    hero3_sub:"Specijalizacija: SOKA-BAU, tarifne plaće i sve SV prijave – iz mjeseca u mjesec.",
+    hero4_eyebrow:"Osobno i višejezično",
+    hero4_h1_a:"Jedna kontakt osoba.", hero4_h1_b:"Četiri jezika.",
+    hero4_sub:"DE · EN · PL · HR – komunikacija bez trzavica. Izravno, bez pozivnih centara.",
+    hero5_eyebrow:"Grasbrunn kraj Münchena",
+    hero5_h1_a:"Lokalno ukorijenjeni.", hero5_h1_b:"Digitalno organizirani.",
+    hero5_sub:"Osobni termin u Grasbrunnu ili digitalna predaja dokumenata – odlučite što odgovara vašem danu.",
+    hero_cta_services:"Otkrijte usluge", hero_cta_contact:"Dogovori termin",
+    hero_cta_about:"Više o meni",
+    cta_eyebrow:"Izravna linija",
+    cta_h_a:"Razgovarajte izravno", cta_h_b:"sa mnom.",
+    cta_sub:"Neobvezujući razgovor – odgovor unutar jednog radnog dana.",
+    cta_phone_lbl:"Telefon", cta_phone_hint:"Pon–Pet 09:00–17:00",
+    cta_mail_lbl:"E-mail", cta_mail_hint:"Odgovor unutar 1 radnog dana",
+    trust1:"Porezna stručnjakinja (IHK)", trust2:"DATEV certificirana",
+    trust3:"Iskusna sa SOKA-BAU", trust4:"DE · EN · PL · HR", trust5:"Sukladno GDPR-u",
+    usp_eyebrow:"Što možete očekivati",
+    usp_h2_a:"Više od samog knjiženja.", usp_h2_b:"Pouzdan partner.",
+    usp1_t:"20 godina prakse", usp1_s:"Knjigovodstvo, plaće i građevinske plaće – od 2003. za MSP u okolici Münchena.",
+    usp2_t:"Digitalni procesi",   usp2_s:"DATEV. Dokumenti digitalno. Izvještaji uvijek dostupni.",
+    usp3_t:"Osobni kontakt",      usp3_s:"Jedna kontakt osoba – izravno, bez zaobilaznica.",
+    usp4_t:"Višejezično",         usp4_s:"DE · EN · PL · HR – komunikacija bez trzavica.",
+    about_eyebrow:"O meni",
+    about_h2_a:"O Violetti Schröer.", about_h2_b:"Dva desetljeća kod kuće u brojevima.",
+    about_p1:"Od 2003. godine podržavam poduzetnike, obrte i samozaposlene oko Münchena u svim pitanjima tekućeg knjigovodstva i obračuna plaća.",
+    about_p2:"Uredno evidentiram dokumente, usklađujem račune, plaće obračunavam na vrijeme i objašnjavam izvještaje tako da ih razumijete.",
+    about_p3:"Moj stil rada je jasan: slušam, pažljivo provjeravam, držim se rokova – i ostajem diskretna. Bez standardnih paketa, bez skrivenih dodataka – samo uredan rad uz jasnu paušalnu cijenu.",
+    about_f1:"Porezna stručnjakinja (IHK)", about_f2:"DATEV certificirana",
+    about_f3:"Iskusna sa SOKA-BAU", about_f4:"DE · EN · PL · HR",
+    svc_eyebrow:"Usluge",
+    svc_h2_a:"Sve što vašim brojevima treba.", svc_h2_b:"Iz jedne ruke.",
+    svc_intro:"Šest ključnih usluga za male i srednje tvrtke, obrte i samozaposlene.",
+    svc1_t:"Financijsko knjigovodstvo", svc1_s:"Tekuće knjigovodstvo prema DATEV standardu.",
+    svc1_l1:"Evidencija & kontiranje", svc1_l2:"PDV prijave", svc1_l3:"BWA & bruto bilanca",
+    svc2_t:"Obračun plaća", svc2_s:"Mjesečni obračuni plaća uključujući sve prijave.",
+    svc2_l1:"Plaće & SV prijave", svc2_l2:"Porez na plaće", svc2_l3:"Potvrde",
+    svc3_t:"Građevinske plaće", svc3_s:"Specijalizacija: SOKA-BAU, ULAK, zimska pristojba.",
+    svc3_l1:"SOKA-BAU prijave", svc3_l2:"Tarifne plaće", svc3_l3:"Socijalni fondovi",
+    svc4_t:"Pripremno knjigovodstvo", svc4_s:"Uredna priprema za poreznog savjetnika.",
+    svc4_l1:"Sortiranje", svc4_l2:"Usklađivanje računa", svc4_l3:"Predaja savjetniku",
+    svc5_t:"Uredske usluge", svc5_s:"Pohrana, korespondencija, opomene – kako biste se mogli usredotočiti na svoje glavno poslovanje umjesto na papire.",
+    svc5_l1:"Opomene & plaćanja", svc5_l2:"Pohrana & dopisivanje", svc5_l3:"Putni troškovi",
+    svc6_t:"Savjetovanje", svc6_s:"Osobni razgovor o vašim brojevima.",
+    svc6_l1:"Razmatranje izvještaja", svc6_l2:"Optimizacija procesa", svc6_l3:"Višejezično DE/EN/PL/HR",
+    quote_text:"Knjigovodstvo je stvar povjerenja. Kod mene znate gdje stojite – mjesec za mjesecom.",
+    quote_author:"Violetta Schröer · Porezna stručnjakinja (IHK)",
+    proc_eyebrow:"Tijek",
+    proc_h2_a:"Četiri koraka", proc_h2_b:"do urednog knjigovodstva.",
+    step1_t:"Upoznavanje", step1_s:"Neobvezujući razgovor – telefonom ili u Grasbrunnu.",
+    step2_t:"Ponuda", step2_s:"Paušalna cijena prilagođena vašim potrebama – unaprijed znate koliko košta.",
+    step3_t:"Preuzimanje", step3_s:"Sigurno preuzimanje dokumenata – digitalno ili klasično.",
+    step4_t:"Stalna briga", step4_s:"Mjesečni izvještaji, uvijek dostupna za pitanja.",
+    faq_eyebrow:"FAQ",
+    faq_h2_a:"Jasni odgovori", faq_h2_b:"na uobičajena pitanja.",
+    faq1_q:"Koja je razlika između porezne stručnjakinje i poreznog savjetnika?",
+    faq1_a:"Ukratko: Preuzimam vaše tekuće knjigovodstvo, plaće i sve pripremne radove – godišnji obračun i završno porezno savjetovanje obavlja vaš porezni savjetnik. To je zakonski jasno regulirano (§ 6 StBerG) i za mnoge MSP isplativije rješenje.",
+    faq2_q:"Koje usluge nudite konkretno?",
+    faq2_a:"Šest ključnih usluga: financijsko knjigovodstvo (DATEV), obračun plaća, građevinske plaće sa SOKA-BAU, pripremno knjigovodstvo, uredske usluge i osobno savjetovanje na njemačkom, engleskom, poljskom i hrvatskom.",
+    faq3_q:"Za koje ste branše posebno specijalizirani?",
+    faq3_a:"Težište su male i srednje tvrtke, obrti i samozaposleni u Münchenu i okolici. Posebno iskustvo u građevinarstvu sa SOKA-BAU, ULAK i tarifnim obračunom plaća.",
+    faq4_q:"Koju regiju pokrivate?",
+    faq4_a:"Sjedište: Bretonischer Ring 18, 85630 Grasbrunn kraj Münchena. Klijenti u cijelom okrugu München. Sastanci na licu mjesta ili digitalno.",
+    faq5_q:"Na kojim jezicima možemo komunicirati?",
+    faq5_a:"Savjetovanje i korespondencija mogući su na njemačkom, engleskom, poljskom i hrvatskom.",
+    faq6_q:"Kako izgleda naša suradnja?",
+    faq6_a:"U četiri koraka: 1. Neobvezujući uvodni razgovor, 2. Transparentna paušalna ponuda, 3. Sigurno preuzimanje dokumenata, 4. Stalna briga s mjesečnim izvještajima.",
+    faq7_q:"Kako mogu dogovoriti termin?",
+    faq7_a:"Telefonom: +49 89 666 822 01 ili e-mailom: info@violetta-schroeer.de. Odgovor unutar jednog radnog dana.",
+    contact_eyebrow:"Kontakt",
+    contact_h2_a:"Javite se.", contact_h2_b:"Razgovarajmo u miru.",
+    contact_intro:"Dovoljan je poziv ili kratki e-mail. Javljam se unutar jednog radnog dana.",
+    contact_phone_lbl:"Telefon", contact_mail_lbl:"E-mail",
+    contact_addr_lbl:"Adresa", contact_hours_lbl:"Radno vrijeme",
+    contact_hours_val:"Pon–Pet 09:00–17:00 · Po dogovoru",
+    contact_cta_primary:"Dogovori uvodni razgovor", contact_cta_secondary:"Nazovite: +49 89 666 822 01",
+    map_link_hint:"Izračunaj rutu →",
+    foot_about:"Ovlaštena porezna stručnjakinja (IHK) u Grasbrunnu kraj Münchena.",
+    foot_nav:"Navigacija", foot_contact:"Kontakt", foot_legal:"Pravne napomene",
+    foot_imprint:"Impressum", foot_privacy:"Zaštita podataka",
+    map_consent_title:"Prikaži kartu",
+    map_consent_text:"Klikom na „Učitaj kartu“ učitava se Google Maps. Pritom se podaci – posebno vaša IP adresa – prenose Googleu.",
+    map_consent_btn:"Učitaj kartu",
+    map_consent_alt:"Ili otvorite rutu u novoj kartici →",
+    float_phone_tip:"Nazovi", float_mail_tip:"Pošalji e-mail",
+    float_top_tip:"Na vrh"
+  }
+};
+
+function setLang(lang){
+  if(!translations[lang]) lang = 'de';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.dataset.i18n;
+    const val = translations[lang]?.[key];
+    if(val !== undefined) el.textContent = val;
+  });
+  try{ localStorage.setItem('vso-lang', lang); }catch(e){}
+  document.querySelectorAll('.lang-sw a').forEach(a=>{
+    const isAct = a.dataset.lang === lang;
+    a.classList.toggle('act', isAct);
+    if (isAct) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  });
+}
+const urlLang = new URLSearchParams(location.search).get('lang');
+let savedLang = null;
+try{ savedLang = localStorage.getItem('vso-lang'); }catch(e){}
+setLang(urlLang || savedLang || 'de');
+
+document.querySelectorAll('.lang-sw a').forEach(a=>{
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    setLang(a.dataset.lang);
+    const url = new URL(location.href);
+    url.searchParams.set('lang', a.dataset.lang);
+    history.replaceState(null,'',url);
+  });
+});
+
+function toggleNav(){
+  const nav = document.getElementById('mainnav');
+  const btn = document.getElementById('menuToggle');
+  if (!nav || !btn) return;
+  const open = nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+}
+document.getElementById('menuToggle')?.addEventListener('click', toggleNav);
+document.querySelectorAll('#mainnav a').forEach(a=>{
+  a.addEventListener('click', ()=>{
+    const nav = document.getElementById('mainnav');
+    if(nav.classList.contains('open')){
+      nav.classList.remove('open');
+      document.getElementById('menuToggle')?.setAttribute('aria-expanded','false');
+    }
+  });
+});
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ============================================================
+   Hero Slider
+   ============================================================ */
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dots button');
+let curSlide = 0;
+let slideTimer = null;
+function goToSlide(idx){
+  curSlide = (idx + slides.length) % slides.length;
+  slides.forEach((s,i)=> {
+    const active = i === curSlide;
+    s.classList.toggle('act', active);
+    if (active){
+      s.removeAttribute('aria-hidden');
+      s.removeAttribute('inert');
+    } else {
+      s.setAttribute('aria-hidden', 'true');
+      s.setAttribute('inert', '');
+    }
+  });
+  dots.forEach((d,i)=> d.classList.toggle('act', i === curSlide));
+}
+function nextSlide(){ goToSlide(curSlide + 1); }
+function prevSlide(){ goToSlide(curSlide - 1); }
+function startAuto(){ stopAuto(); slideTimer = setInterval(nextSlide, 6500); }
+function stopAuto(){ if(slideTimer){ clearInterval(slideTimer); slideTimer=null; } }
+dots.forEach(d=> d.addEventListener('click', ()=>{ goToSlide(parseInt(d.dataset.go)); startAuto(); }));
+document.getElementById('hero-prev').addEventListener('click', ()=>{ prevSlide(); startAuto(); });
+document.getElementById('hero-next').addEventListener('click', ()=>{ nextSlide(); startAuto(); });
+const slider = document.getElementById('hero-slider');
+slider.addEventListener('mouseenter', stopAuto);
+slider.addEventListener('mouseleave', startAuto);
+// Reduced motion: kein Auto-Play
+if(!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) startAuto();
+
+window.addEventListener('load', ()=>{ if(window.lucide) lucide.createIcons(); });
+
+/* ============================================================
+   Universal Route-Link (App auf iOS/Android, Google Maps Desktop)
+   ============================================================ */
+function openRoute(e){
+  if(e) e.preventDefault();
+  var dest = encodeURIComponent('Bretonischer Ring 18, 85630 Grasbrunn');
+  var ua = navigator.userAgent || '';
+  var url;
+  if(/iPhone|iPad|iPod/i.test(ua)){
+    url = 'maps://?daddr=' + dest + '&dirflg=d';
+  } else if(/Android/i.test(ua)){
+    url = 'geo:0,0?q=' + dest;
+  } else {
+    url = 'https://www.google.com/maps/dir/?api=1&destination=' + dest;
+  }
+  window.open(url, '_blank', 'noopener');
+  return false;
+}
+document.querySelectorAll('a[data-route]').forEach(a => a.addEventListener('click', openRoute));
+
+/* ============================================================
+   Lenis Smooth-Scroll Initialisierung
+   – glättet Mausrad + Trackpad-Scrolling (Touch bleibt nativ)
+   – respektiert prefers-reduced-motion (a11y)
+   – Anker-Klicks (#sektion) werden über lenis.scrollTo geleitet
+     für konsistent smoothes Springen
+   ============================================================ */
+let lenis = null;
+window.addEventListener('load', function(){
+  if (typeof Lenis === 'undefined') return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  lenis = new Lenis({
+    duration: 1.0,
+    easing: function(t){ return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+    smoothWheel: true,
+    smoothTouch: false,
+    wheelMultiplier: 1.0,
+    touchMultiplier: 1.0
+  });
+  function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+});
+
+/* Anker-Klicks: über Lenis routen (sonst hart-springen wenn Lenis aktiv ist) */
+document.addEventListener('click', function(e){
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const href = a.getAttribute('href');
+  if (!href || href === '#' || href.length < 2) return;
+  const target = document.querySelector(href);
+  if (!target) return;
+  e.preventDefault();
+  if (lenis) lenis.scrollTo(target, { duration: 1.0, offset: -90 });
+  else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  history.replaceState(null, '', href);
+});
+
+/* ============================================================
+   Scroll-to-Top
+   ============================================================ */
+function scrollToTop(){
+  if (lenis) { lenis.scrollTo(0, { duration: 1.4 }); return; }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.getElementById('scrollTopBtn')?.addEventListener('click', scrollToTop);
+
+/* ============================================================
+   Map-Consent: Google Maps wird erst nach Klick geladen (DSGVO)
+   ============================================================ */
+function loadMap(){
+  var wrap = document.getElementById('mapWrap');
+  if (!wrap) return;
+  var url = 'https://maps.google.com/maps?q=Bretonischer+Ring+18,+85630+Grasbrunn&t=&z=16&ie=UTF8&iwloc=&output=embed';
+  wrap.innerHTML = '<iframe src="' + url + '" width="100%" height="100%" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Standort: Bretonischer Ring 18, 85630 Grasbrunn"></iframe>';
+  try { localStorage.setItem('vso-maps-consent', '1'); } catch(e) {}
+}
+document.getElementById('loadMapBtn')?.addEventListener('click', loadMap);
+// Wiederkehrende Besucher: Karte direkt laden, wenn schon zugestimmt
+try {
+  if (localStorage.getItem('vso-maps-consent') === '1') {
+    setTimeout(loadMap, 200);
+  }
+} catch(e) {}
+
+/* ============================================================
+   Sticky Floating-CTAs: erscheinen wenn Hero-CTA-Sidebar aus
+   dem Sichtbereich gescrollt ist (IntersectionObserver)
+   ============================================================ */
+(function(){
+  var heroCta = document.querySelector('.hero-cta');
+  var floating = document.getElementById('floatingCta');
+  if (!heroCta || !floating || !('IntersectionObserver' in window)) return;
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var visible = e.isIntersecting && e.intersectionRatio > 0.05;
+      floating.classList.toggle('show', !visible);
+      floating.setAttribute('aria-hidden', visible ? 'true' : 'false');
+    });
+  }, { threshold: [0, 0.05, 0.5] });
+  observer.observe(heroCta);
+})();
+</script>
+
+</body>
+</html>
