@@ -4,7 +4,7 @@
 
   <url>
     <loc>https://schroeer-office.de/</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="de"        href="https://schroeer-office.de/"/>
@@ -16,7 +16,7 @@
 
   <url>
     <loc>https://schroeer-office.de/en/</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="de"        href="https://schroeer-office.de/"/>
@@ -28,7 +28,7 @@
 
   <url>
     <loc>https://schroeer-office.de/pl/</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="de"        href="https://schroeer-office.de/"/>
@@ -40,7 +40,7 @@
 
   <url>
     <loc>https://schroeer-office.de/hr/</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="de"        href="https://schroeer-office.de/"/>
@@ -52,21 +52,21 @@
 
   <url>
     <loc>https://schroeer-office.de/leistungen/baulohn-soka-bau.html</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://schroeer-office.de/leistungen/lohnbuchhaltung-muenchen.html</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://schroeer-office.de/impressum.html</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

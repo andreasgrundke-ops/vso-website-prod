@@ -62,6 +62,7 @@
 <meta name="description" content="Steuerfachwirtin in Grasbrunn bei München. Persönliche Finanzbuchhaltung, Lohnbuchhaltung, Baulöhne und Büroservice. Über 20 Jahre Erfahrung. Mehrsprachig DE/EN/PL/HR."/>
 <meta name="author" content="Violetta Schröer"/>
 <meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
 <link rel="canonical" href="https://schroeer-office.de/"/>
 
 <!-- hreflang: statische Sprach-Subdirs werden per build-i18n.ps1 erzeugt.
@@ -86,8 +87,11 @@
 <meta property="og:image:alt" content="Violetta Schröer – Office Dienstleistungen, Grasbrunn bei München"/>
 <meta name="twitter:card" content="summary_large_image"/>
 
-<!-- Favicon: grünes SVG-Logo -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%234a7a55'/%3E%3Crect x='6' y='40' width='62' height='3.2' fill='%23fff'/%3E%3Crect x='6' y='50' width='62' height='3.2' fill='%23fff'/%3E%3Crect x='6' y='60' width='62' height='3.2' fill='%23fff'/%3E%3C/svg%3E"/>
+<!-- Favicon-Set (wie Leistungsseiten); /favicon.ico liegt zusätzlich im Root -->
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png"/>
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"/>
+<link rel="manifest" href="/assets/img/site.webmanifest"/>
 
 <!-- ============ SCHEMA.ORG (SEO + GEO/AI-Suche) ============ -->
 <script type="application/ld+json">
@@ -100,10 +104,24 @@
   "description": "Steuerfachwirtin in Grasbrunn bei München. Persönliche Finanzbuchhaltung, Lohnbuchhaltung, Baulöhne und Büroservice für KMU, Handwerk und Selbstständige. Mehrsprachig DE/EN/PL/HR.",
   "url": "https://schroeer-office.de",
   "image": "https://schroeer-office.de/assets/img/violetta-schroeer.jpg",
+  "logo": "https://schroeer-office.de/assets/img/android-chrome-512x512.png",
   "telephone": "+498966682201",
   "email": "info@schroeer-office.de",
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Bretonischer+Ring+18,+85630+Grasbrunn",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+498966682201",
+    "email": "info@schroeer-office.de",
+    "availableLanguage": ["German", "English", "Polish", "Croatian"]
+  },
+  "knowsAbout": ["Finanzbuchhaltung", "Lohnbuchhaltung", "Baulohn", "SOKA-BAU", "ULAK", "Winterbau-Umlage", "Lohnsteuer-Anmeldung", "Vorbereitende Buchhaltung", "Büroservice"],
   "founder": { "@id": "https://schroeer-office.de/#person" },
-  "sameAs": ["https://bni-suedbayern.de/chapter-epidot-muenchen/de/memberdetails?encryptedMemberId=QcNjl3Jh8WOMbqFQBjpSXA%3D%3D&cmsv3=true&name=Violetta+Schr%C3%B6er"],
+  "sameAs": [
+    "https://bni-suedbayern.de/chapter-epidot-muenchen/de/memberdetails?encryptedMemberId=QcNjl3Jh8WOMbqFQBjpSXA%3D%3D&cmsv3=true&name=Violetta+Schr%C3%B6er",
+    "https://www.dasoertliche.de/Themen/Wioletta-Schr%C3%B6er-Office-Dienstleistungen-Grasbrunn-Neukeferloh-Bretonischer-Ring",
+    "https://www.gelbeseiten.de/gsbiz/12ae34d7-c861-4eb3-a7d6-1d98194d44f7"
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Bretonischer Ring 18",
@@ -134,12 +152,12 @@
   "hasOfferCatalog": {
     "@type": "OfferCatalog", "name": "Leistungen",
     "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Finanzbuchhaltung", "description": "Laufende Buchführung, Belegerfassung, Kontenabstimmung, USt-Voranmeldung, BWA." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Finanzbuchhaltung", "description": "Buchen laufender Geschäftsvorfälle (§ 6 Nr. 4 StBerG), Belegerfassung, Kontenabstimmung, BWA, Vorbereitung der Umsatzsteuer-Voranmeldung für Ihre Steuerkanzlei." } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lohnbuchhaltung", "description": "Monatliche Lohn- und Gehaltsabrechnungen mit allen Meldungen an Krankenkassen und Finanzamt." } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Baulöhne", "description": "Spezialisiert auf Bau- und Handwerksbranche: SOKA-BAU, ULAK, Winterbau-Umlage." } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vorbereitende Buchhaltung", "description": "Saubere Vorbereitung für den Steuerberater zur effizienten Jahresabschluss-Erstellung." } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Büroservice", "description": "Ablage, Schriftverkehr, Mahnwesen, Reisekosten-Abrechnung." } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Beratung", "description": "Persönliches Gespräch zu Ihren Zahlen, mehrsprachig DE/EN/PL/HR." } }
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Auswertungsgespräch", "description": "Persönliches Gespräch zu Ihren Auswertungen, mehrsprachig DE/EN/PL/HR." } }
     ]
   }
 }
@@ -153,6 +171,12 @@
   "name": "Violetta Schröer",
   "alternateName": ["Wioletta Schröer", "Violetta Schroeer"],
   "jobTitle": "Steuerfachwirtin, Geschäftsführerin",
+  "hasOccupation": {
+    "@type": "Occupation",
+    "name": "Steuerfachwirtin (IHK)",
+    "description": "Laufende Finanzbuchhaltung, Lohn- und Baulohnabrechnung sowie vorbereitende Buchhaltung für den Steuerberater. Keine Steuerberatung im Sinne des StBerG.",
+    "occupationLocation": { "@type": "City", "name": "Grasbrunn" }
+  },
   "sameAs": ["https://bni-suedbayern.de/chapter-epidot-muenchen/de/memberdetails?encryptedMemberId=QcNjl3Jh8WOMbqFQBjpSXA%3D%3D&cmsv3=true&name=Violetta+Schr%C3%B6er"],
   "memberOf": { "@type": "Organization", "name": "BNI Chapter Epidot München", "url": "https://bni-suedbayern.de/chapter-epidot-muenchen/de/" },
   "worksFor": { "@id": "https://schroeer-office.de/#business" },
@@ -182,6 +206,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "inLanguage": "de",
   "mainEntity": [
     { "@type": "Question", "name": "Was unterscheidet eine Steuerfachwirtin von einem Steuerberater?",
       "acceptedAnswer": { "@type": "Answer", "text": "Kurz gesagt: Ich übernehme Ihre laufende Buchhaltung, Lohnabrechnung und alle Vorbereitungsarbeiten – den Jahresabschluss und die finale Steuerberatung übernimmt Ihr Steuerberater. Das ist gesetzlich klar geregelt (§ 6 StBerG) und für viele KMU die kostengünstigere Lösung." }
@@ -278,7 +303,7 @@
     <div class="hero-slider" id="hero-slider">
 
       <div class="hero-slide act" data-slide="0">
-        <img class="bg-img" src="assets/img/hero/slide5-buero.jpg" alt="Empfangsbüro – Schröer Office Dienstleistungen, Grasbrunn b. München" width="1920" height="1280" fetchpriority="high" decoding="async"/>
+        <img class="bg-img" src="assets/img/hero/slide5-buero.jpg" alt="Taschenrechner, Lupe und Formulare auf einem Schreibtisch (Symbolbild)" width="1920" height="1280" fetchpriority="high" decoding="async"/>
         <div class="copy">
           <div class="hello-row" aria-hidden="true">
             <span class="hello-chip">Herzlich willkommen</span>
@@ -308,7 +333,7 @@
       </div>
 
       <div class="hero-slide" data-slide="1" aria-hidden="true" inert>
-        <img class="bg-img" src="assets/img/hero/slide1-steuerformulare.jpg" alt="Steuerformulare und Buchhaltungsunterlagen am Arbeitsplatz" width="1920" height="1280" loading="lazy" decoding="async"/>
+        <img class="bg-img" src="assets/img/hero/slide1-steuerformulare.jpg" alt="Formular, Smartphone-Taschenrechner und Stift auf dem Schreibtisch (Symbolbild)" width="1920" height="1280" loading="lazy" decoding="async"/>
         <div class="copy">
           <div class="hello-row" aria-hidden="true">
             <span class="hello-chip">Herzlich willkommen</span>
@@ -321,7 +346,7 @@
             <span data-i18n="hero2_h1_a">Saubere Bücher.</span>
             <span class="italic" data-i18n="hero2_h1_b">Klare Auswertungen.</span>
           </h2>
-          <p class="sub" data-i18n="hero2_sub">Monatliche BWA und USt-Voranmeldungen – pünktlich und nachvollziehbar.</p>
+          <p class="sub" data-i18n="hero2_sub">Monatliche BWA, aufbereitet für die Umsatzsteuer-Voranmeldung Ihrer Steuerkanzlei – pünktlich und nachvollziehbar.</p>
           <div class="cta-row">
             <a href="#leistungen" class="btn btn-gold">
               <span data-i18n="hero_cta_services">Leistungen entdecken</span>
@@ -335,7 +360,7 @@
       </div>
 
       <div class="hero-slide" data-slide="2" aria-hidden="true" inert>
-        <img class="bg-img" src="assets/img/hero/slide4-belege.jpg" alt="Lohnabrechnungs- und Baulohn-Belege im Ordner" width="1920" height="1280" loading="lazy" decoding="async"/>
+        <img class="bg-img" src="assets/img/hero/slide4-belege.jpg" alt="Frau blättert am Schreibtisch Unterlagen in einem Ordner durch (Symbolbild)" width="1920" height="1280" loading="lazy" decoding="async"/>
         <div class="copy">
           <div class="hello-row" aria-hidden="true">
             <span class="hello-chip">Herzlich willkommen</span>
@@ -362,7 +387,7 @@
       </div>
 
       <div class="hero-slide" data-slide="3" aria-hidden="true" inert>
-        <img class="bg-img" src="assets/img/hero/slide2-schreibtisch.jpg" alt="Persönliche Beratung am Schreibtisch" width="1920" height="1280" loading="lazy" decoding="async"/>
+        <img class="bg-img" src="assets/img/hero/slide2-schreibtisch.jpg" alt="Hände mit Stift und Taschenrechner bei der Durchsicht von Unterlagen (Symbolbild)" width="1920" height="1280" loading="lazy" decoding="async"/>
         <div class="copy">
           <div class="hello-row" aria-hidden="true">
             <span class="hello-chip">Herzlich willkommen</span>
@@ -389,7 +414,7 @@
       </div>
 
       <div class="hero-slide" data-slide="4" aria-hidden="true" inert>
-        <img class="bg-img" src="assets/img/hero/slide3-unterlagen.jpg" alt="Bürostandort Bretonischer Ring 18, Grasbrunn" width="1920" height="1280" loading="lazy" decoding="async"/>
+        <img class="bg-img" src="assets/img/hero/slide3-unterlagen.jpg" alt="Hand mit Stift beim Ausfüllen von Unterlagen am Schreibtisch (Symbolbild)" width="1920" height="1280" loading="lazy" decoding="async"/>
         <div class="copy">
           <div class="hello-row" aria-hidden="true">
             <span class="hello-chip">Herzlich willkommen</span>
@@ -415,8 +440,8 @@
         </div>
       </div>
 
-      <div class="hero-dots" role="tablist" aria-label="Slider Steuerung">
-        <button class="act" data-go="0" aria-label="Slide 1"></button>
+      <div class="hero-dots" role="group" aria-label="Slider Steuerung">
+        <button class="act" data-go="0" aria-label="Slide 1" aria-current="true"></button>
         <button data-go="1" aria-label="Slide 2"></button>
         <button data-go="2" aria-label="Slide 3"></button>
         <button data-go="3" aria-label="Slide 4"></button>
@@ -561,7 +586,7 @@
         <span data-i18n="svc_h2_a">Alles, was Ihre Zahlen brauchen.</span>
         <span class="italic" data-i18n="svc_h2_b">Aus einer Hand.</span>
       </h2>
-      <p data-i18n="svc_intro">Sechs Kernleistungen für kleine und mittelständische Unternehmen, Handwerksbetriebe und Selbstständige in München und Umgebung.</p>
+      <p data-i18n="svc_intro">Sechs Kernleistungen für kleine und mittelständische Unternehmen, Handwerksbetriebe und Selbstständige in München und Umgebung. Buchhalterische Leistungen ausschließlich im Rahmen von § 6 Nr. 4 StBerG: Buchen laufender Geschäftsvorfälle, laufende Lohnabrechnung und Lohnsteuer-Anmeldungen.</p>
     </div>
     <div class="svc-grid">
       <article class="svc">
@@ -570,7 +595,7 @@
         <p data-i18n="svc1_s">Laufende Buchführung – ordentlich und nachvollziehbar. Belege erfassen, Konten abstimmen, Auswertungen liefern.</p>
         <ul>
           <li data-i18n="svc1_l1">Belegerfassung &amp; Kontierung</li>
-          <li data-i18n="svc1_l2">USt-Voranmeldung</li>
+          <li data-i18n="svc1_l2">Vorbereitung der USt-Voranmeldung für Ihre Steuerkanzlei</li>
           <li data-i18n="svc1_l3">BWA &amp; Summen-Salden</li>
         </ul>
       </article>
@@ -618,7 +643,7 @@
       </article>
       <article class="svc">
         <div class="ico-line"><i data-lucide="message-circle" aria-hidden="true"></i></div>
-        <h3 data-i18n="svc6_t">Beratung</h3>
+        <h3 data-i18n="svc6_t">Auswertungsgespräch</h3>
         <p data-i18n="svc6_s">Persönliches Gespräch zu Ihren Zahlen. Verständlich erklärt – ohne Fachchinesisch.</p>
         <ul>
           <li data-i18n="svc6_l1">Auswertungen besprechen</li>
@@ -895,7 +920,7 @@ const translations = {
     hero1_lang_hint:"Sprache oben rechts wählen",
     hero2_eyebrow:"Finanzbuchhaltung",
     hero2_h1_a:"Saubere Bücher.", hero2_h1_b:"Klare Auswertungen.",
-    hero2_sub:"Monatliche BWA und USt-Voranmeldungen – pünktlich und nachvollziehbar.",
+    hero2_sub:"Monatliche BWA, aufbereitet für die Umsatzsteuer-Voranmeldung Ihrer Steuerkanzlei – pünktlich und nachvollziehbar.",
     hero3_eyebrow:"Lohn & Baulöhne",
     hero3_h1_a:"Lohnabrechnung.", hero3_h1_b:"Pünktlich. Auch beim Bau.",
     hero3_sub:"Spezialisiert auf SOKA-BAU, Tariflöhne und alle SV-Meldungen – Monat für Monat verlässlich.",
@@ -930,9 +955,9 @@ const translations = {
     about_bni:"Mitglied im Unternehmernetzwerk BNI · Chapter Epidot München",
     svc_eyebrow:"Leistungen",
     svc_h2_a:"Alles, was Ihre Zahlen brauchen.", svc_h2_b:"Aus einer Hand.",
-    svc_intro:"Sechs Kernleistungen für kleine und mittelständische Unternehmen, Handwerksbetriebe und Selbstständige in München und Umgebung.",
+    svc_intro:"Sechs Kernleistungen für kleine und mittelständische Unternehmen, Handwerksbetriebe und Selbstständige in München und Umgebung. Buchhalterische Leistungen ausschließlich im Rahmen von § 6 Nr. 4 StBerG: Buchen laufender Geschäftsvorfälle, laufende Lohnabrechnung und Lohnsteuer-Anmeldungen.",
     svc1_t:"Finanzbuchhaltung", svc1_s:"Laufende Buchführung – ordentlich und nachvollziehbar. Belege erfassen, Konten abstimmen, Auswertungen liefern.",
-    svc1_l1:"Belegerfassung & Kontierung", svc1_l2:"USt-Voranmeldung", svc1_l3:"BWA & Summen-Salden",
+    svc1_l1:"Belegerfassung & Kontierung", svc1_l2:"Vorbereitung der USt-Voranmeldung für Ihre Steuerkanzlei", svc1_l3:"BWA & Summen-Salden",
     svc2_t:"Lohnbuchhaltung",   svc2_s:"Monatliche Lohn- und Gehaltsabrechnungen inklusive aller Meldungen an Krankenkassen und Finanzamt.",
     svc2_l1:"Abrechnungen & SV-Meldungen", svc2_l2:"Lohnsteuer-Anmeldung", svc2_l3:"Bescheinigungswesen",
     svc3_t:"Baulöhne",          svc3_s:"Spezialisiert auf Bau- und Handwerksbranche: SOKA-BAU, ULAK, Winterbau-Umlage – alles korrekt abgerechnet.",
@@ -941,7 +966,7 @@ const translations = {
     svc4_l1:"Belege sortieren & vorkontieren", svc4_l2:"Konten abstimmen", svc4_l3:"Übergabe an den StB",
     svc5_t:"Büroservice",       svc5_s:"Ablage, Schriftverkehr, Mahnwesen – damit Sie sich auf Ihr Kerngeschäft konzentrieren können statt auf Papierkram.",
     svc5_l1:"Mahnwesen & Zahlungsverkehr", svc5_l2:"Ablage & Korrespondenz", svc5_l3:"Reisekosten-Abrechnung",
-    svc6_t:"Beratung",          svc6_s:"Persönliches Gespräch zu Ihren Zahlen. Verständlich erklärt – ohne Fachchinesisch.",
+    svc6_t:"Auswertungsgespräch",          svc6_s:"Persönliches Gespräch zu Ihren Zahlen. Verständlich erklärt – ohne Fachchinesisch.",
     svc6_l1:"Auswertungen besprechen", svc6_l2:"Prozesse optimieren", svc6_l3:"Mehrsprachig DE/EN/PL/HR",
     quote_text:"Buchhaltung ist Vertrauenssache. Bei mir wissen Sie, woran Sie sind – Monat für Monat.",
     quote_author:"Violetta Schröer · Steuerfachwirtin",
@@ -998,7 +1023,7 @@ const translations = {
     hero1_lang_hint:"Choose your language top right",
     hero2_eyebrow:"Financial accounting",
     hero2_h1_a:"Clean books.", hero2_h1_b:"Clear reports.",
-    hero2_sub:"Monthly BWA and VAT advance returns – on time and traceable.",
+    hero2_sub:"Monthly BWA, prepared so your tax advisor can file the VAT advance return – on time and traceable.",
     hero3_eyebrow:"Payroll & construction wages",
     hero3_h1_a:"Payroll.", hero3_h1_b:"On time. Even on construction sites.",
     hero3_sub:"Specialised in SOKA-BAU, wage scales and all social security filings – month after month.",
@@ -1015,7 +1040,7 @@ const translations = {
     cta_sub:"No-obligation first call – reply within one business day.",
     cta_phone_lbl:"Phone", cta_phone_hint:"Mon–Fri 9 am–5 pm",
     cta_mail_lbl:"E-mail", cta_mail_hint:"Reply within 1 business day",
-    trust1:"Tax Specialist", trust2:"20+ years' experience",
+    trust1:"Steuerfachwirtin (IHK)", trust2:"20+ years' experience",
     trust3:"SOKA-BAU experienced", trust4:"DE · EN · PL · HR", trust5:"GDPR compliant",
     usp_eyebrow:"What to expect",
     usp_h2_a:"More than just bookings.", usp_h2_b:"A reliable partner.",
@@ -1025,17 +1050,17 @@ const translations = {
     usp4_t:"Multilingual",        usp4_s:"DE · EN · PL · HR – communication without friction.",
     about_eyebrow:"About me",
     about_h2_a:"About Violetta Schröer.", about_h2_b:"Two decades at home in numbers.",
-    about_p1:"Since 2003 I have supported entrepreneurs, trades and self-employed professionals in and around Munich with all questions of ongoing accounting and payroll. As a certified tax specialist I combine precise expertise with a calm, personal style – always grounded in current law and digital processes.",
+    about_p1:"Since 2003 I have supported entrepreneurs, trades and self-employed professionals in and around Munich with all questions of ongoing accounting and payroll. As a Steuerfachwirtin (IHK) I combine precise expertise with a calm, personal style – always grounded in current law and digital processes.",
     about_p2:"I record receipts cleanly, reconcile accounts, run payroll on time, and explain your reports so that you actually understand them. I support construction firms with SOKA-BAU and wage-scale questions, and help self-employed professionals stay on top of their numbers.",
     about_p3:"My way of working is clear: I listen, I check carefully, I meet deadlines – and I stay discreet. No standard packages, no hidden fees – just clean work at a clear flat fee.",
-    about_f1:"Tax Specialist", about_f2:"20+ years' experience",
+    about_f1:"Steuerfachwirtin (IHK)", about_f2:"20+ years' experience",
     about_f3:"SOKA-BAU experienced", about_f4:"DE · EN · PL · HR",
     about_bni:"Member of the BNI business network · Epidot Munich chapter",
     svc_eyebrow:"Services",
     svc_h2_a:"Everything your numbers need.", svc_h2_b:"From one trusted source.",
-    svc_intro:"Six core services for small and medium businesses, trades, and self-employed professionals in Munich and the surrounding area.",
+    svc_intro:"Six core services for small and medium businesses, trades, and self-employed professionals in Munich and the surrounding area. Bookkeeping services exclusively within the scope of § 6 No. 4 StBerG: recording ongoing business transactions, ongoing payroll and payroll tax returns.",
     svc1_t:"Financial accounting", svc1_s:"Ongoing bookkeeping – orderly and traceable. Recording receipts, reconciling accounts, delivering reports.",
-    svc1_l1:"Receipt entry & coding", svc1_l2:"VAT advance returns", svc1_l3:"BWA & trial balances",
+    svc1_l1:"Receipt entry & coding", svc1_l2:"VAT return preparation for your tax advisor", svc1_l3:"BWA & trial balances",
     svc2_t:"Payroll", svc2_s:"Monthly payroll including all reports to health insurance funds and the tax office.",
     svc2_l1:"Payslips & social security filings", svc2_l2:"Payroll tax filing", svc2_l3:"Certificates",
     svc3_t:"Construction wages", svc3_s:"Specialised in construction and trades: SOKA-BAU, ULAK, winter construction levy – billed correctly.",
@@ -1044,10 +1069,10 @@ const translations = {
     svc4_l1:"Sort & pre-code receipts", svc4_l2:"Reconcile accounts", svc4_l3:"Hand-over to advisor",
     svc5_t:"Office services", svc5_s:"Filing, correspondence, dunning – so you can focus on your core business instead of paperwork.",
     svc5_l1:"Dunning & payments", svc5_l2:"Filing & correspondence", svc5_l3:"Travel expenses",
-    svc6_t:"Consulting", svc6_s:"A personal conversation about your numbers. Explained clearly – no jargon.",
+    svc6_t:"Review meeting", svc6_s:"A personal conversation about your numbers. Explained clearly – no jargon.",
     svc6_l1:"Discuss reports", svc6_l2:"Optimise processes", svc6_l3:"Multilingual DE/EN/PL/HR",
     quote_text:"Bookkeeping is a matter of trust. With me, you know where you stand – month after month.",
-    quote_author:"Violetta Schröer · Tax Specialist",
+    quote_author:"Violetta Schröer · Steuerfachwirtin (IHK)",
     proc_eyebrow:"Process",
     proc_h2_a:"Four steps", proc_h2_b:"to clean bookkeeping.",
     step1_t:"Get acquainted", step1_s:"A no-obligation conversation – by phone or in Grasbrunn.",
@@ -1056,7 +1081,7 @@ const translations = {
     step4_t:"Ongoing care",   step4_s:"Monthly reports, always reachable for questions.",
     faq_eyebrow:"FAQ",
     faq_h2_a:"Clear answers", faq_h2_b:"to common questions.",
-    faq1_q:"What is the difference between a tax specialist and a tax advisor?",
+    faq1_q:"What is the difference between a Steuerfachwirtin (IHK) and a tax advisor?",
     faq1_a:"In short: I handle your ongoing bookkeeping, payroll and all preparatory work – the annual statement and final tax advice are handled by your tax advisor. This is clearly regulated by law (§ 6 StBerG) and for many SMBs the more cost-effective solution.",
     faq2_q:"What services do you offer in detail?",
     faq2_a:"Six core services: financial accounting, payroll with all social-security filings, construction wages with SOKA-BAU, pre-accounting for the tax advisor, general office services (dunning, correspondence, travel expenses) and personal consulting in German, English, Polish and Croatian.",
@@ -1078,7 +1103,7 @@ const translations = {
     contact_hours_val:"Mon–Fri 9 am–5 pm · By appointment",
     contact_cta_primary:"Request a first call", contact_cta_secondary:"Call now: +49 89 666 822 01",
     map_link_hint:"Get directions →",
-    foot_about:"Certified Tax Specialist in Grasbrunn near Munich. Accounting, payroll, construction wages & office services – personal and discreet.",
+    foot_about:"Steuerfachwirtin (IHK) in Grasbrunn near Munich. Accounting, payroll, construction wages & office services – personal and discreet.",
     foot_nav:"Navigation", foot_contact:"Contact", foot_legal:"Legal",
     foot_imprint:"Imprint", foot_privacy:"Privacy", svc_more:"Learn more →",
     map_consent_title:"Show map",
@@ -1101,7 +1126,7 @@ const translations = {
     hero1_lang_hint:"Wybierz język w prawym górnym rogu",
     hero2_eyebrow:"Księgowość finansowa",
     hero2_h1_a:"Czyste księgi.", hero2_h1_b:"Klarowne raporty.",
-    hero2_sub:"Miesięczne BWA i deklaracje VAT – terminowo i przejrzyście.",
+    hero2_sub:"Miesięczne BWA, przygotowane tak, by Twój doradca podatkowy mógł złożyć deklarację VAT – terminowo i przejrzyście.",
     hero3_eyebrow:"Płace i płace budowlane",
     hero3_h1_a:"Rozliczenia płac.", hero3_h1_b:"Punktualnie. Także w budownictwie.",
     hero3_sub:"Specjalizacja: SOKA-BAU, płace taryfowe, wszystkie zgłoszenia ZUS – miesiąc po miesiącu.",
@@ -1118,7 +1143,7 @@ const translations = {
     cta_sub:"Niezobowiązująca rozmowa – odpowiedź w ciągu jednego dnia roboczego.",
     cta_phone_lbl:"Telefon", cta_phone_hint:"Pn–Pt 09:00–17:00",
     cta_mail_lbl:"E-mail",   cta_mail_hint:"Odpowiedź w ciągu 1 dnia roboczego",
-    trust1:"Specjalistka podatkowa", trust2:"Ponad 20 lat doświadczenia",
+    trust1:"Steuerfachwirtin (IHK)", trust2:"Ponad 20 lat doświadczenia",
     trust3:"Doświadczenie SOKA-BAU", trust4:"DE · EN · PL · HR", trust5:"Zgodność z RODO",
     usp_eyebrow:"Czego się spodziewać",
     usp_h2_a:"Coś więcej niż księgowanie.", usp_h2_b:"Niezawodny partner.",
@@ -1131,14 +1156,14 @@ const translations = {
     about_p1:"Od 2003 roku wspieram przedsiębiorców, zakłady rzemieślnicze i osoby samozatrudnione w Monachium i okolicy we wszystkich kwestiach bieżącej księgowości i płac.",
     about_p2:"Starannie ewidencjonuję dokumenty, uzgadniam konta, rozliczam płace na czas i wyjaśniam raporty tak, byś je rozumiał.",
     about_p3:"Mój sposób pracy jest jasny: słucham, sprawdzam dokładnie, dotrzymuję terminów – i zachowuję dyskrecję. Bez standardowych pakietów, bez ukrytych dopłat – tylko rzetelna praca w przejrzystej cenie ryczałtowej.",
-    about_f1:"Specjalistka podatkowa", about_f2:"Ponad 20 lat doświadczenia",
+    about_f1:"Steuerfachwirtin (IHK)", about_f2:"Ponad 20 lat doświadczenia",
     about_f3:"Doświadczenie SOKA-BAU", about_f4:"DE · EN · PL · HR",
     about_bni:"Członkini sieci biznesowej BNI · Chapter Epidot Monachium",
     svc_eyebrow:"Usługi",
     svc_h2_a:"Wszystko, czego potrzebują Twoje liczby.", svc_h2_b:"Z jednej ręki.",
-    svc_intro:"Sześć kluczowych usług dla małych i średnich firm, zakładów rzemieślniczych i osób samozatrudnionych.",
+    svc_intro:"Sześć kluczowych usług dla małych i średnich firm, zakładów rzemieślniczych i osób samozatrudnionych. Usługi księgowe wyłącznie w zakresie § 6 nr 4 StBerG: księgowanie bieżących operacji gospodarczych, bieżące rozliczanie płac i deklaracje podatku od wynagrodzeń.",
     svc1_t:"Księgowość finansowa", svc1_s:"Bieżąca księgowość – rzetelna i przejrzysta. Ewidencja dokumentów, uzgadnianie kont, raporty.",
-    svc1_l1:"Ewidencja & dekretacja", svc1_l2:"Deklaracje VAT", svc1_l3:"BWA & zestawienia",
+    svc1_l1:"Ewidencja & dekretacja", svc1_l2:"Przygotowanie deklaracji VAT dla doradcy podatkowego", svc1_l3:"BWA & zestawienia",
     svc2_t:"Księgowość płacowa", svc2_s:"Comiesięczne rozliczenia płac wraz ze wszystkimi zgłoszeniami.",
     svc2_l1:"Listy płac & ZUS", svc2_l2:"Podatek od wynagrodzeń", svc2_l3:"Zaświadczenia",
     svc3_t:"Płace budowlane", svc3_s:"Specjalizacja w budownictwie: SOKA-BAU, ULAK, opłata zimowa.",
@@ -1147,10 +1172,10 @@ const translations = {
     svc4_l1:"Sortowanie dokumentów", svc4_l2:"Uzgadnianie kont", svc4_l3:"Przekazanie doradcy",
     svc5_t:"Usługi biurowe", svc5_s:"Archiwum, korespondencja, monity – żebyś mógł skupić się na swojej działalności zamiast na papierach.",
     svc5_l1:"Monity & płatności", svc5_l2:"Archiwum & korespondencja", svc5_l3:"Rozliczenia podróży",
-    svc6_t:"Doradztwo", svc6_s:"Osobista rozmowa o Twoich liczbach.",
+    svc6_t:"Omówienie wyników", svc6_s:"Osobista rozmowa o Twoich liczbach.",
     svc6_l1:"Omówienie raportów", svc6_l2:"Optymalizacja procesów", svc6_l3:"Wielojęzycznie DE/EN/PL/HR",
     quote_text:"Księgowość to kwestia zaufania. U mnie wiesz, na czym stoisz – miesiąc po miesiącu.",
-    quote_author:"Violetta Schröer · Specjalistka podatkowa",
+    quote_author:"Violetta Schröer · Steuerfachwirtin (IHK)",
     proc_eyebrow:"Przebieg",
     proc_h2_a:"Cztery kroki", proc_h2_b:"do uporządkowanej księgowości.",
     step1_t:"Poznanie", step1_s:"Niezobowiązująca rozmowa – telefonicznie lub w Grasbrunn.",
@@ -1159,7 +1184,7 @@ const translations = {
     step4_t:"Stała opieka", step4_s:"Comiesięczne raporty, zawsze dostępna do pytań.",
     faq_eyebrow:"FAQ",
     faq_h2_a:"Jasne odpowiedzi", faq_h2_b:"na typowe pytania.",
-    faq1_q:"Jaka jest różnica między specjalistką podatkową a doradcą podatkowym?",
+    faq1_q:"Jaka jest różnica między Steuerfachwirtin (IHK) a doradcą podatkowym?",
     faq1_a:"Krótko mówiąc: Przejmuję bieżącą księgowość, płace i wszystkie prace przygotowawcze – sprawozdanie roczne i końcowe doradztwo podatkowe przeprowadza Twój doradca podatkowy. Jest to jasno uregulowane prawnie (§ 6 StBerG) i dla wielu MŚP tańsze rozwiązanie.",
     faq2_q:"Jakie usługi oferujecie konkretnie?",
     faq2_a:"Sześć kluczowych usług: księgowość finansowa, księgowość płacowa ze wszystkimi zgłoszeniami SV, płace budowlane z SOKA-BAU, księgowość przygotowawcza, ogólne usługi biurowe oraz osobiste doradztwo po niemiecku, angielsku, polsku i chorwacku.",
@@ -1181,7 +1206,7 @@ const translations = {
     contact_hours_val:"Pn–Pt 09:00–17:00 · Wizyty po umówieniu",
     contact_cta_primary:"Umów rozmowę wstępną", contact_cta_secondary:"Zadzwoń: +49 89 666 822 01",
     map_link_hint:"Wyznacz trasę →",
-    foot_about:"Certyfikowana specjalistka podatkowa w Grasbrunn k. Monachium.",
+    foot_about:"Steuerfachwirtin (IHK) w Grasbrunn k. Monachium – księgowość i płace.",
     foot_nav:"Nawigacja", foot_contact:"Kontakt", foot_legal:"Informacje prawne",
     foot_imprint:"Impressum", foot_privacy:"Polityka prywatności", svc_more:"Dowiedz się więcej →",
     map_consent_title:"Pokaż mapę",
@@ -1204,7 +1229,7 @@ const translations = {
     hero1_lang_hint:"Odaberite jezik gore desno",
     hero2_eyebrow:"Financijsko knjigovodstvo",
     hero2_h1_a:"Čiste knjige.", hero2_h1_b:"Jasni izvještaji.",
-    hero2_sub:"Mjesečni BWA i PDV prijave – na vrijeme i pregledno.",
+    hero2_sub:"Mjesečni BWA, pripremljen tako da vaš porezni savjetnik može predati PDV prijavu – na vrijeme i pregledno.",
     hero3_eyebrow:"Plaće i građevinske plaće",
     hero3_h1_a:"Obračun plaća.", hero3_h1_b:"Točno. I u građevinarstvu.",
     hero3_sub:"Specijalizacija: SOKA-BAU, tarifne plaće i sve SV prijave – iz mjeseca u mjesec.",
@@ -1221,7 +1246,7 @@ const translations = {
     cta_sub:"Neobvezujući razgovor – odgovor unutar jednog radnog dana.",
     cta_phone_lbl:"Telefon", cta_phone_hint:"Pon–Pet 09:00–17:00",
     cta_mail_lbl:"E-mail", cta_mail_hint:"Odgovor unutar 1 radnog dana",
-    trust1:"Porezna stručnjakinja", trust2:"20+ godina iskustva",
+    trust1:"Steuerfachwirtin (IHK)", trust2:"20+ godina iskustva",
     trust3:"Iskusna sa SOKA-BAU", trust4:"DE · EN · PL · HR", trust5:"Sukladno GDPR-u",
     usp_eyebrow:"Što možete očekivati",
     usp_h2_a:"Više od samog knjiženja.", usp_h2_b:"Pouzdan partner.",
@@ -1234,14 +1259,14 @@ const translations = {
     about_p1:"Od 2003. godine podržavam poduzetnike, obrte i samozaposlene oko Münchena u svim pitanjima tekućeg knjigovodstva i obračuna plaća.",
     about_p2:"Uredno evidentiram dokumente, usklađujem račune, plaće obračunavam na vrijeme i objašnjavam izvještaje tako da ih razumijete.",
     about_p3:"Moj stil rada je jasan: slušam, pažljivo provjeravam, držim se rokova – i ostajem diskretna. Bez standardnih paketa, bez skrivenih dodataka – samo uredan rad uz jasnu paušalnu cijenu.",
-    about_f1:"Porezna stručnjakinja", about_f2:"20+ godina iskustva",
+    about_f1:"Steuerfachwirtin (IHK)", about_f2:"20+ godina iskustva",
     about_f3:"Iskusna sa SOKA-BAU", about_f4:"DE · EN · PL · HR",
     about_bni:"Članica poslovne mreže BNI · Chapter Epidot München",
     svc_eyebrow:"Usluge",
     svc_h2_a:"Sve što vašim brojevima treba.", svc_h2_b:"Iz jedne ruke.",
-    svc_intro:"Šest ključnih usluga za male i srednje tvrtke, obrte i samozaposlene.",
+    svc_intro:"Šest ključnih usluga za male i srednje tvrtke, obrte i samozaposlene. Knjigovodstvene usluge isključivo u okviru § 6 br. 4 StBerG: knjiženje tekućih poslovnih događaja, tekući obračun plaća i prijave poreza na plaće.",
     svc1_t:"Financijsko knjigovodstvo", svc1_s:"Tekuće knjigovodstvo – uredno i pregledno. Evidencija dokumenata, usklađivanje konta, izvještaji.",
-    svc1_l1:"Evidencija & kontiranje", svc1_l2:"PDV prijave", svc1_l3:"BWA & bruto bilanca",
+    svc1_l1:"Evidencija & kontiranje", svc1_l2:"Priprema PDV prijave za poreznog savjetnika", svc1_l3:"BWA & bruto bilanca",
     svc2_t:"Obračun plaća", svc2_s:"Mjesečni obračuni plaća uključujući sve prijave.",
     svc2_l1:"Plaće & SV prijave", svc2_l2:"Porez na plaće", svc2_l3:"Potvrde",
     svc3_t:"Građevinske plaće", svc3_s:"Specijalizacija: SOKA-BAU, ULAK, zimska pristojba.",
@@ -1250,10 +1275,10 @@ const translations = {
     svc4_l1:"Sortiranje", svc4_l2:"Usklađivanje računa", svc4_l3:"Predaja savjetniku",
     svc5_t:"Uredske usluge", svc5_s:"Pohrana, korespondencija, opomene – kako biste se mogli usredotočiti na svoje glavno poslovanje umjesto na papire.",
     svc5_l1:"Opomene & plaćanja", svc5_l2:"Pohrana & dopisivanje", svc5_l3:"Putni troškovi",
-    svc6_t:"Savjetovanje", svc6_s:"Osobni razgovor o vašim brojevima.",
+    svc6_t:"Razgovor o rezultatima", svc6_s:"Osobni razgovor o vašim brojevima.",
     svc6_l1:"Razmatranje izvještaja", svc6_l2:"Optimizacija procesa", svc6_l3:"Višejezično DE/EN/PL/HR",
     quote_text:"Knjigovodstvo je stvar povjerenja. Kod mene znate gdje stojite – mjesec za mjesecom.",
-    quote_author:"Violetta Schröer · Porezna stručnjakinja",
+    quote_author:"Violetta Schröer · Steuerfachwirtin (IHK)",
     proc_eyebrow:"Tijek",
     proc_h2_a:"Četiri koraka", proc_h2_b:"do urednog knjigovodstva.",
     step1_t:"Upoznavanje", step1_s:"Neobvezujući razgovor – telefonom ili u Grasbrunnu.",
@@ -1262,7 +1287,7 @@ const translations = {
     step4_t:"Stalna briga", step4_s:"Mjesečni izvještaji, uvijek dostupna za pitanja.",
     faq_eyebrow:"FAQ",
     faq_h2_a:"Jasni odgovori", faq_h2_b:"na uobičajena pitanja.",
-    faq1_q:"Koja je razlika između porezne stručnjakinje i poreznog savjetnika?",
+    faq1_q:"Koja je razlika između Steuerfachwirtin (IHK) i poreznog savjetnika?",
     faq1_a:"Ukratko: Preuzimam vaše tekuće knjigovodstvo, plaće i sve pripremne radove – godišnji obračun i završno porezno savjetovanje obavlja vaš porezni savjetnik. To je zakonski jasno regulirano (§ 6 StBerG) i za mnoge MSP isplativije rješenje.",
     faq2_q:"Koje usluge nudite konkretno?",
     faq2_a:"Šest ključnih usluga: financijsko knjigovodstvo, obračun plaća, građevinske plaće sa SOKA-BAU, pripremno knjigovodstvo, uredske usluge i osobno savjetovanje na njemačkom, engleskom, poljskom i hrvatskom.",
@@ -1284,7 +1309,7 @@ const translations = {
     contact_hours_val:"Pon–Pet 09:00–17:00 · Po dogovoru",
     contact_cta_primary:"Dogovori uvodni razgovor", contact_cta_secondary:"Nazovite: +49 89 666 822 01",
     map_link_hint:"Izračunaj rutu →",
-    foot_about:"Ovlaštena porezna stručnjakinja u Grasbrunnu kraj Münchena.",
+    foot_about:"Steuerfachwirtin (IHK) u Grasbrunnu kraj Münchena – knjigovodstvo i plaće.",
     foot_nav:"Navigacija", foot_contact:"Kontakt", foot_legal:"Pravne napomene",
     foot_imprint:"Impressum", foot_privacy:"Zaštita podataka", svc_more:"Saznaj više →",
     map_consent_title:"Prikaži kartu",
@@ -1315,7 +1340,10 @@ function setLang(lang){
 const urlLang = new URLSearchParams(location.search).get('lang');
 let savedLang = null;
 try{ savedLang = localStorage.getItem('vso-lang'); }catch(e){}
-setLang(urlLang || savedLang || 'de');
+// 26.11.2026: /en/ /pl/ /hr/ sind bereits übersetzt ausgeliefert. Dort gilt die Seitensprache,
+// sonst schaltete der Fallback 'de' Erstbesucher (und Google) auf Deutsch zurück.
+const pageLang = document.documentElement.lang;
+setLang(urlLang || (pageLang !== 'de' ? pageLang : savedLang) || 'de');
 
 document.querySelectorAll('.lang-sw a').forEach(a=>{
   a.addEventListener('click', e=>{
@@ -1368,7 +1396,11 @@ function goToSlide(idx){
       s.setAttribute('inert', '');
     }
   });
-  dots.forEach((d,i)=> d.classList.toggle('act', i === curSlide));
+  dots.forEach((d,i)=> {
+    const isCur = i === curSlide;
+    d.classList.toggle('act', isCur);
+    if (isCur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+  });
 }
 function nextSlide(){ goToSlide(curSlide + 1); }
 function prevSlide(){ goToSlide(curSlide - 1); }

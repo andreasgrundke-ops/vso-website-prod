@@ -34,7 +34,7 @@ jobs:
           mkdir -p _site
           # Einzeldateien im Wurzelverzeichnis
           for f in index.html 404.html impressum.html datenschutz.html start.html \
-                   robots.txt sitemap.xml llms.txt schroeer-office.vcf CNAME .nojekyll; do
+                   robots.txt sitemap.xml llms.txt favicon.ico schroeer-office.vcf CNAME .nojekyll; do
             [ -e "$f" ] && cp "$f" _site/
           done
           # Ordner komplett
@@ -46,9 +46,10 @@ jobs:
           echo "Veröffentlicht:"; find _site -type f | sort
 
       - uses: actions/configure-pages@v5
+      # Achtung bei Upgrade auf v4: dort muss include-hidden-files: true gesetzt werden,
+      # sonst fehlen .well-known/ und .nojekyll. Bei v3 ist die Eingabe ungueltig.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-          include-hidden-files: true
       - id: deployment
         uses: actions/deploy-pages@v4

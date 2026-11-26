@@ -1,7 +1,10 @@
+#Requires -Version 7
 # ============================================================================
 # build-i18n.ps1 – Generiert statische Sprach-Subdirs aus DE-Master
 #
-# Version: 1.0.0  (2026-05-02)
+# Version: 1.1.0  (2026-11-26)  – JSON-LD je Sprache (FAQPage, Beschreibung),
+#                                  Titel/Description ohne "tax specialist"
+#          1.0.0  (2026-05-02)
 # Autor:   Andreas Grundke – Grundke IT-Service
 #
 # Funktionsweise:
@@ -17,7 +20,7 @@
 #   - Schreibt nach website/{en|pl|hr}/index.html
 #
 # Aufruf (aus website/-Ordner):
-#   PS> .\build-i18n.ps1
+#   pwsh .\build-i18n.ps1   (PowerShell 7; 5.1 liest index.html ohne BOM als ANSI)
 # ============================================================================
 
 $ErrorActionPreference = 'Stop'
@@ -27,17 +30,50 @@ $src = 'index.html'
 if (-not (Test-Path $src)) { Write-Host "FEHLER: $src nicht gefunden" -ForegroundColor Red; exit 1 }
 
 # ---------- Title + Description pro Sprache (hardcoded) ----------
+# 2026-11-26: Berufsrecht (StBerG) – keine Bezeichnung, die nach Steuerberatung klingt.
+# Buchhaltung und Lohn stehen vorn, die Qualifikation heißt immer "Steuerfachwirtin (IHK)".
 $titleByLang = @{
-  en = "Violetta Schröer – Tax Specialist Grasbrunn nr Munich · Accounting, Payroll, Construction Wages"
-  pl = "Violetta Schröer – Specjalistka podatkowa Grasbrunn k. Monachium · Księgowość, płace, płace budowlane"
-  hr = "Violetta Schröer – Porezna stručnjakinja Grasbrunn kraj Münchena · Knjigovodstvo, plaće, građevinske plaće"
+  en = "Violetta Schröer – Accounting & Payroll Services Grasbrunn near Munich · Steuerfachwirtin (IHK)"
+  pl = "Violetta Schröer – Księgowość i płace Grasbrunn k. Monachium · Steuerfachwirtin (IHK)"
+  hr = "Violetta Schröer – Knjigovodstvo i obračun plaća Grasbrunn kraj Münchena · Steuerfachwirtin (IHK)"
 }
 $descByLang = @{
-  en = "Certified tax specialist in Grasbrunn near Munich. Personal financial accounting, payroll, construction wages and office services. Over 20 years of experience. Multilingual DE/EN/PL/HR."
-  pl = "Certyfikowana specjalistka podatkowa w Grasbrunn k. Monachium. Osobista księgowość finansowa, płace, płace budowlane i usługi biurowe. Ponad 20 lat doświadczenia. Wielojęzycznie DE/EN/PL/HR."
-  hr = "Ovlaštena porezna stručnjakinja u Grasbrunnu kraj Münchena. Osobno financijsko knjigovodstvo, plaće, građevinske plaće i uredske usluge. Više od 20 godina iskustva. Višejezično DE/EN/PL/HR."
+  en = "Accounting and payroll in Grasbrunn near Munich: bookkeeping, payroll, construction wages (SOKA-BAU) and office services. Violetta Schröer, Steuerfachwirtin (IHK), over 20 years of experience. DE/EN/PL/HR."
+  pl = "Księgowość i płace w Grasbrunn k. Monachium: księgowość bieżąca, płace, płace budowlane (SOKA-BAU) i usługi biurowe. Violetta Schröer, Steuerfachwirtin (IHK), ponad 20 lat doświadczenia. DE/EN/PL/HR."
+  hr = "Knjigovodstvo i plaće u Grasbrunnu kraj Münchena: tekuće knjigovodstvo, plaće, građevinske plaće (SOKA-BAU) i uredske usluge. Violetta Schröer, Steuerfachwirtin (IHK), više od 20 godina iskustva. DE/EN/PL/HR."
 }
 $ogLocaleByLang = @{ en = 'en_US'; pl = 'pl_PL'; hr = 'hr_HR' }
+
+# ---------- JSON-LD pro Sprache (2026-11-26) ----------
+# Beschreibung im Business-Schema; FAQPage wird aus den übersetzten faqN_q/faqN_a gebaut.
+$bizDescDe = 'Steuerfachwirtin in Grasbrunn bei München. Persönliche Finanzbuchhaltung, Lohnbuchhaltung, Baulöhne und Büroservice für KMU, Handwerk und Selbstständige. Mehrsprachig DE/EN/PL/HR.'
+$bizDescByLang = @{
+  en = "Steuerfachwirtin (IHK) in Grasbrunn near Munich. Personal financial accounting, payroll, construction wages and office services for SMBs, trades and the self-employed. Multilingual DE/EN/PL/HR."
+  pl = "Steuerfachwirtin (IHK) w Grasbrunn k. Monachium. Osobista księgowość finansowa, płace, płace budowlane i usługi biurowe dla MŚP, rzemiosła i osób samozatrudnionych. Wielojęzycznie DE/EN/PL/HR."
+  hr = "Steuerfachwirtin (IHK) u Grasbrunnu kraj Münchena. Osobno financijsko knjigovodstvo, obračun plaća, građevinske plaće i uredske usluge za MSP, obrte i samozaposlene. Višejezično DE/EN/PL/HR."
+}
+
+function New-FaqJsonLd([hashtable]$t, [string]$lang) {
+  $items = @()
+  for ($i = 1; $i -le 20; $i++) {
+    if (-not $t.ContainsKey("faq${i}_q") -or -not $t.ContainsKey("faq${i}_a")) { continue }
+    $items += [ordered]@{
+      '@type' = 'Question'
+      name    = $t["faq${i}_q"]
+      acceptedAnswer = [ordered]@{ '@type' = 'Answer'; text = $t["faq${i}_a"] }
+    }
+  }
+  if ($items.Count -eq 0) { throw "Keine FAQ-Texte fuer Sprache '$lang' gefunden" }
+  $obj = [ordered]@{
+    '@context'  = 'https://schema.org'
+    '@type'     = 'FAQPage'
+    inLanguage  = $lang
+    mainEntity  = $items
+  }
+  # "<" escapen, damit nie ein "</script>" im Block landen kann
+  $json = ($obj | ConvertTo-Json -Depth 6) -replace '<', '\u003c'
+  return "<script type=""application/ld+json"">`r`n$json`r`n</script>"
+}
 
 # ---------- Master einlesen ----------
 $master = Get-Content $src -Raw
@@ -101,6 +137,14 @@ foreach ($lang in 'en','pl','hr') {
   $c = [regex]::Replace($c, '(<meta property="og:title" content=")[^"]+(")', "`$1$newTitle`$2")
   $c = [regex]::Replace($c, '(<meta property="og:description" content=")[^"]+(")', "`$1$newDesc`$2")
 
+  # 6b) JSON-LD: Business-Beschreibung übersetzen, FAQPage aus den Übersetzungen neu bauen
+  if (-not $c.Contains($bizDescDe)) { throw "Business-Beschreibung im JSON-LD nicht gefunden – `$bizDescDe an index.html angleichen" }
+  $c = $c.Replace($bizDescDe, $bizDescByLang[$lang])
+  $faqRx = [regex]'(?s)<script type="application/ld\+json">\s*\{\s*"@context": "https://schema\.org",\s*"@type": "FAQPage".*?</script>'
+  if (-not $faqRx.IsMatch($c)) { throw "FAQPage-JSON-LD in index.html nicht gefunden" }
+  $faqBlock = New-FaqJsonLd $translations[$lang] $lang
+  $c = $faqRx.Replace($c, { param($m) $faqBlock }, 1)
+
   # 7) Lang-Switcher: act umsetzen
   # DE: 'class="act" ' raus
   $c = $c -replace 'href="/" data-lang="de" class="act" ', 'href="/" data-lang="de" '
@@ -119,10 +163,12 @@ foreach ($lang in 'en','pl','hr') {
   }
 
   # 9) Relative Pfade absolut machen (wegen Subdir-Verschachtelung)
-  $c = $c -replace '(\s)(src|href)="(assets/)', "`$1`$2=""/$3"
+  # Ersetzung in einfachen Anführungszeichen: "$3" in doppelten wurde von PowerShell als
+  # (leere) Variable gelesen – bis 26.11.2026 zeigten CSS/JS/Bilder daher auf /css/… (404).
+  $c = $c -replace '(\s)(src|href)="assets/', '$1$2="/assets/'
   # Inline-Hintergrundbilder: url('assets/...') zeigt im Subdir sonst auf /en/assets/... (404)
   $c = $c -replace "url\('assets/", "url('/assets/"
-  $c = $c -replace '(href)="(impressum\.html|datenschutz\.html|visitenkarte\.html)"', "`$1=""/`$2"""
+  $c = $c -replace '(href)="(impressum\.html|datenschutz\.html|visitenkarte\.html)(#[^"]*)?"', '$1="/$2$3"'
 
   # 10) Output schreiben
   $outDir = Join-Path $PSScriptRoot $lang
