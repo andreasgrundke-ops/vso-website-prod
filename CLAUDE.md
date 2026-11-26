@@ -9,19 +9,23 @@ Grasbrunn bei Muenchen. Statischer OnePager in vier Sprachen (DE/EN/PL/HR), Ziel
 Gewinnung lokaler Buchhaltungs- und Lohnmandate.
 
 ## Stack / Technik
-Vanilla HTML + CSS + JS, kein Framework. GitHub Pages aus `main`, Domain per CNAME.
+Vanilla HTML + CSS + JS, kein Framework. GitHub Pages per Action `.github/workflows/pages.yml`
+bei Push auf `main`, Domain per CNAME. Die Action veroeffentlicht **nur eine Freigabeliste** —
+neue oeffentliche Dateien dort eintragen, alles andere (diese Datei, Skripte, Vorlagen) bleibt
+unter der Domain unsichtbar.
 Sprachversionen unter `/en/`, `/pl/`, `/hr/` werden aus `index.html` **generiert**
-(`build-i18n.ps1`) — dort nie von Hand editieren. Vorschaubild ebenfalls generiert
+(`pwsh .\build-i18n.ps1`, PowerShell 7) — dort nie von Hand editieren. Vorschaubild ebenfalls generiert
 (`build-og-image.ps1` aus `assets/og-image-template.html`).
 
-**Nach jeder Aenderung an `index.html`:** `.\build-i18n.ps1` → commit → push → live pruefen.
+**Nach jeder Aenderung an `index.html`:** `pwsh .\build-i18n.ps1` → commit → push → live pruefen
+(auch `/en/`, `/pl/`, `/hr/`).
 Bei reinen CSS-, JS- oder Bildaenderungen entfaellt der Build.
 
 ## Stand / offen / naechster Schritt
-- **Stand:** 22.09.2026 — Portraetfoto der Kundin im Bereich "Ueber mich" und in den
-  strukturierten Daten, neues Vorschaubild mit Portrait. Zwei Altlasten behoben: About-Fotos
-  waren unter 980px Breite unsichtbar, und in den Sprachversionen liefen alle
-  Inline-Hintergrundbilder auf 404.
+- **Stand:** 26.11.2026 — Veroeffentlichung nur noch aus Freigabeliste; strukturierte Daten
+  je Sprache, `llms.txt`, `security.txt`; Leistungstexte berufsrechtlich bereinigt
+  (Steuerfachwirtin, keine USt-Voranmeldung als eigene Leistung); Sprachversionen luden kein
+  CSS/JS und sprangen auf Deutsch — behoben.
 - **Offen:** Off-Site-Sichtbarkeit — Google Unternehmensprofil fehlt, Verzeichniseintraege
   tragen einen falschen Vornamen ("Wioletta"/"Violatta").
 - **Naechster Schritt:** Unternehmensprofil anlegen und die Verzeichnisdaten korrigieren.
