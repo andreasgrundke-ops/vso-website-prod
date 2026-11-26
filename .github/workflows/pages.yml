@@ -1,0 +1,54 @@
+# Veröffentlicht die Website über GitHub Pages – aber nur die freigegebenen Dateien.
+# Grund (26.11.2026): Beim Legacy-Build aus main war jede Datei im Repo abrufbar
+# (CLAUDE.md, DEPLOY.md, Build-Skripte, Vorlagen). Neue öffentliche Dateien müssen
+# hier in die Freigabeliste, sonst fehlen sie live.
+
+name: Pages veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Freigabeliste nach _site kopieren
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          # Einzeldateien im Wurzelverzeichnis
+          for f in index.html 404.html impressum.html datenschutz.html start.html \
+                   robots.txt sitemap.xml llms.txt schroeer-office.vcf CNAME .nojekyll; do
+            [ -e "$f" ] && cp "$f" _site/
+          done
+          # Ordner komplett
+          for d in en pl hr leistungen .well-known; do
+            [ -d "$d" ] && cp -r "$d" _site/
+          done
+          # assets ohne Build-Vorlagen
+          rsync -a --exclude='*-template.html' assets/ _site/assets/
+          echo "Veröffentlicht:"; find _site -type f | sort
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          include-hidden-files: true
+      - id: deployment
+        uses: actions/deploy-pages@v4

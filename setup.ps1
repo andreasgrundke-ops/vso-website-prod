@@ -118,4 +118,3 @@ Write-Host "Live-URLs:" -ForegroundColor Green
 Write-Host "  https://andreasgrundke-ops.github.io/vso-website-prod/"
 Write-Host "  https://andreasgrundke-ops.github.io/vso-website-prod/en/ pl/ hr/"
 Write-Host "  https://andreasgrundke-ops.github.io/vso-website-prod/visitenkarte.html"
-Write-Host "  https://andreasgrundke-ops.github.io/vso-website-prod/projekt.html (intern)"
