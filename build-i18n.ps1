@@ -169,6 +169,15 @@ foreach ($lang in 'en','pl','hr') {
     $c = [regex]::Replace($c, $patternAlt, "`${1}$valAlt")
   }
 
+  # 8c) Kontrolle: jedes data-i18n-alt muss einen Alt-Text aus den Uebersetzungen bekommen haben
+  $altGesamt = ([regex]::Matches($c, 'data-i18n-alt="')).Count
+  $altErsetzt = 0
+  foreach ($m in [regex]::Matches($c, 'data-i18n-alt="([^"]+)" alt="([^"]*)"')) {
+    $erwartet = ($translations[$lang][$m.Groups[1].Value] -replace '&', '&amp;') -replace '"', '&quot;'
+    if ($m.Groups[2].Value -ceq $erwartet) { $altErsetzt++ }
+  }
+  if ($altGesamt -eq 0 -or $altErsetzt -ne $altGesamt) { throw "data-i18n-alt: $altErsetzt von $altGesamt Alt-Texten ersetzt ($lang)" }
+
   # 9) Relative Pfade absolut machen (wegen Subdir-Verschachtelung)
   # Ersetzung in einfachen Anführungszeichen: "$3" in doppelten wurde von PowerShell als
   # (leere) Variable gelesen – bis 26.11.2026 zeigten CSS/JS/Bilder daher auf /css/… (404).

@@ -154,28 +154,23 @@ Nach DNS-Umstellung:
 
 Test: https://schroeer-office.de → muss ohne SSL-Warnung laden, Inhalt der neuen Seite zeigen.
 
-### 3.5 Maps-Embed einbauen (kommt nach Go-Live)
+### 3.5 Standortkarte (statisches Bild, keine Drittanfrage)
 
-In `index.html` Sektion `#kontakt` den `<div class="map-placeholder">` ersetzen durch:
+Die Karte im Kontaktbereich (`#kontakt`) ist **kein Iframe**, sondern ein Bild
+`assets/img/standort-karte.webp` aus OpenStreetMap-Kacheln (Marker eingezeichnet). Beim Seitenaufruf
+geht keine Anfrage an OpenStreetMap oder Google; erst die Links "In OpenStreetMap öffnen" und
+"In Google Maps öffnen" verlassen die Seite. Quellenangabe "© OpenStreetMap-Mitwirkende" steht
+als Text unter der Karte, die Datenschutzerklärung beschreibt es in Abschnitt 8.
 
-```html
-<iframe
-  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2667.XXXXXXXXX..."
-  width="100%" height="480"
-  style="border:0;"
-  allowfullscreen=""
-  loading="lazy"
-  referrerpolicy="no-referrer-when-downgrade"
-  title="Standort: Bretonischer Ring 18, 85630 Grasbrunn"></iframe>
-```
-
-Den `src`-Wert generieren: Google Maps öffnen → Adresse `Bretonischer Ring 18 Grasbrunn` suchen → "Teilen" → "Karte einbetten" → HTML kopieren → nur den `src`-Wert übernehmen.
+Neuerzeugung (Umzug der Kundin, anderer Ausschnitt): Das Erzeugungsskript liegt im internen
+Kundenordner, nicht in diesem öffentlichen Repo. Neues Bild als `standort-karte.webp` ablegen,
+Koordinaten im JSON-LD (`geo`) und in den beiden Kartenlinks in `index.html` anpassen, dann
+`pwsh .uild-i18n.ps1`.
 
 ```powershell
-git commit -am "Maps-Embed eingebaut"
+git commit -am "Standortkarte aktualisiert"
 git push
 ```
-
 ---
 
 ## Phase 4 – WordPress bei IONOS kündigen
