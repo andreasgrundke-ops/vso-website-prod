@@ -162,6 +162,13 @@ foreach ($lang in 'en','pl','hr') {
     $c = [regex]::Replace($c, $pattern, "`${1}$valEscaped")
   }
 
+  # 8b) data-i18n-alt: Alt-Text je Sprache (Bilder tragen data-i18n-alt="key" alt="...")
+  foreach ($key in $translations[$lang].Keys) {
+    $valAlt = ($translations[$lang][$key] -replace '&', '&amp;') -replace '"', '&quot;'
+    $patternAlt = '(data-i18n-alt="' + [regex]::Escape($key) + '" alt=")[^"]*'
+    $c = [regex]::Replace($c, $patternAlt, "`${1}$valAlt")
+  }
+
   # 9) Relative Pfade absolut machen (wegen Subdir-Verschachtelung)
   # Ersetzung in einfachen Anführungszeichen: "$3" in doppelten wurde von PowerShell als
   # (leere) Variable gelesen – bis 26.11.2026 zeigten CSS/JS/Bilder daher auf /css/… (404).

@@ -13,7 +13,7 @@
     (AccountingService + LocalBusiness + Person + FAQPage), hreflang,
     OpenGraph, semantisches HTML, FAQ-Block für GEO/AI-Suche.
     A11y: Skip-Link, ARIA-Landmarks, prefers-reduced-motion, Focus-Visible.
-    DSGVO: Lokale Fonts, Maps-Consent (Zwei-Klick), kein Tracking.
+    DSGVO: Lokale Fonts, statische Standortkarte (selbst gehostet), kein Tracking.
 
   Änderungshistorie:
     2026-05-02  v1.0.0  Erste Produktion (Navy+Gold) — verworfen
@@ -38,6 +38,8 @@
                         build-i18n.ps1 (DE bleibt im Root), hreflang
                         reaktiviert mit echten URLs, Sitemap mit
                         allen 4 Sprach-Varianten + hreflang-Cluster.
+    2026-11-27  v2.9.0  Standortkarte: statisches, selbst gehostetes Bild (OSM) statt
+                        Google-Maps-Zwei-Klick; keine Drittanfrage beim Laden; Geo-Koordinaten korrigiert
     2026-05-02  v2.2.0  Review-Polish (UI/Copy/SEO+GEO):
                         - Lucide lokal, hreflang/Sitemap aufgeräumt,
                           WebSite-Schema, Geo-Koords korrekt, NAP einheitlich
@@ -130,7 +132,7 @@
     "addressRegion": "BY",
     "addressCountry": "DE"
   },
-  "geo": { "@type": "GeoCoordinates", "latitude": 48.0703, "longitude": 11.7406 },
+  "geo": { "@type": "GeoCoordinates", "latitude": 48.10204, "longitude": 11.76296 },
   "areaServed": [
     { "@type": "City", "name": "München" },
     { "@type": "City", "name": "Grasbrunn" },
@@ -834,18 +836,14 @@
         </div>
       </div>
 
-      <div class="map-wrap" id="mapWrap" aria-label="Standort auf Karte">
-        <div class="map-consent" id="mapConsent">
-          <svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-7.5-7-12a7 7 0 1 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-          <h3 data-i18n="map_consent_title">Pokaż mapę</h3>
-          <p data-i18n="map_consent_text">Klikając „Załaduj mapę“ załadujesz Google Maps. Dane – w szczególności Twój adres IP – zostaną przesłane do Google.<a href="/datenschutz.html#google-maps">Datenschutzerklärung</a>.</p>
-          <button type="button" class="btn btn-primary" id="loadMapBtn">
-            <i data-lucide="map-pin" aria-hidden="true"></i>
-            <span data-i18n="map_consent_btn">Załaduj mapę</span>
-          </button>
-          <p class="map-consent-hint">
-            <a href="https://www.google.com/maps/dir/?api=1&destination=Bretonischer+Ring+18,+85630+Grasbrunn" target="_blank" rel="noopener" data-i18n="map_consent_alt">Lub otwórz trasę w nowej karcie →</a>
-          </p>
+      <div class="map-wrap" id="mapWrap">
+        <img class="map-img" src="/assets/img/standort-karte.webp" width="1200" height="960" loading="lazy" decoding="async" data-i18n-alt="map_alt" alt="Fragment mapy: lokalizacja przy Bretonischer Ring 18 w Grasbrunn (Neukeferloh), w pobliżu stacji Vaterstetten">
+        <div class="map-bar">
+          <div class="map-links">
+            <a class="map-btn" href="https://www.openstreetmap.org/?mlat=48.10204&mlon=11.76296#map=17/48.10204/11.76296" target="_blank" rel="noopener noreferrer" data-i18n="map_open_osm">Otwórz w OpenStreetMap</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bretonischer+Ring+18,+85630+Grasbrunn" target="_blank" rel="noopener noreferrer" data-i18n="map_open_gmaps">Otwórz w Mapach Google</a>
+          </div>
+          <p class="map-credit"><span data-i18n="map_credit">Mapa:</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" data-i18n="map_credit_link">© współtwórcy OpenStreetMap</a></p>
         </div>
       </div>
     </div>
@@ -1038,10 +1036,11 @@ const translations = {
     foot_about:"Steuerfachwirtin in Grasbrunn bei München. Buchhaltung, Lohn, Baulöhne & Büroservice – persönlich und diskret.",
     foot_nav:"Navigation", foot_contact:"Kontakt", foot_legal:"Rechtliches",
     foot_imprint:"Impressum", foot_privacy:"Datenschutz", svc_more:"Mehr erfahren →",
-    map_consent_title:"Karte anzeigen",
-    map_consent_text:"Mit Klick auf „Karte laden“ wird Google Maps geladen. Dabei werden Daten – insbesondere Ihre IP-Adresse – an Google übertragen.",
-    map_consent_btn:"Karte laden",
-    map_consent_alt:"Oder Route in neuem Tab öffnen →",
+    map_alt:"Kartenausschnitt: Standort Bretonischer Ring 18 in Grasbrunn (Neukeferloh), Nähe Bahnhof Vaterstetten",
+    map_open_osm:"In OpenStreetMap öffnen",
+    map_open_gmaps:"In Google Maps öffnen",
+    map_credit:"Karte:",
+    map_credit_link:"© OpenStreetMap-Mitwirkende",
     float_phone_tip:"Anrufen", float_mail_tip:"E-Mail schreiben",
     float_top_tip:"Nach oben"
   },
@@ -1141,10 +1140,11 @@ const translations = {
     foot_about:"Steuerfachwirtin (IHK) in Grasbrunn near Munich. Accounting, payroll, construction wages & office services – personal and discreet.",
     foot_nav:"Navigation", foot_contact:"Contact", foot_legal:"Legal",
     foot_imprint:"Imprint", foot_privacy:"Privacy", svc_more:"Learn more →",
-    map_consent_title:"Show map",
-    map_consent_text:"Clicking “Load map” will load Google Maps. Data – including your IP address – will be transmitted to Google.",
-    map_consent_btn:"Load map",
-    map_consent_alt:"Or open directions in a new tab →",
+    map_alt:"Map section: location at Bretonischer Ring 18 in Grasbrunn (Neukeferloh), near Vaterstetten station",
+    map_open_osm:"Open in OpenStreetMap",
+    map_open_gmaps:"Open in Google Maps",
+    map_credit:"Map:",
+    map_credit_link:"© OpenStreetMap contributors",
     float_phone_tip:"Call now", float_mail_tip:"Send e-mail",
     float_top_tip:"To top"
   },
@@ -1244,10 +1244,11 @@ const translations = {
     foot_about:"Steuerfachwirtin (IHK) w Grasbrunn k. Monachium – księgowość i płace.",
     foot_nav:"Nawigacja", foot_contact:"Kontakt", foot_legal:"Informacje prawne",
     foot_imprint:"Impressum", foot_privacy:"Polityka prywatności", svc_more:"Dowiedz się więcej →",
-    map_consent_title:"Pokaż mapę",
-    map_consent_text:"Klikając „Załaduj mapę“ załadujesz Google Maps. Dane – w szczególności Twój adres IP – zostaną przesłane do Google.",
-    map_consent_btn:"Załaduj mapę",
-    map_consent_alt:"Lub otwórz trasę w nowej karcie →",
+    map_alt:"Fragment mapy: lokalizacja przy Bretonischer Ring 18 w Grasbrunn (Neukeferloh), w pobliżu stacji Vaterstetten",
+    map_open_osm:"Otwórz w OpenStreetMap",
+    map_open_gmaps:"Otwórz w Mapach Google",
+    map_credit:"Mapa:",
+    map_credit_link:"© współtwórcy OpenStreetMap",
     float_phone_tip:"Zadzwoń", float_mail_tip:"Wyślij e-mail",
     float_top_tip:"Do góry"
   },
@@ -1347,10 +1348,11 @@ const translations = {
     foot_about:"Steuerfachwirtin (IHK) u Grasbrunnu kraj Münchena – knjigovodstvo i plaće.",
     foot_nav:"Navigacija", foot_contact:"Kontakt", foot_legal:"Pravne napomene",
     foot_imprint:"Impressum", foot_privacy:"Zaštita podataka", svc_more:"Saznaj više →",
-    map_consent_title:"Prikaži kartu",
-    map_consent_text:"Klikom na „Učitaj kartu“ učitava se Google Maps. Pritom se podaci – posebno vaša IP adresa – prenose Googleu.",
-    map_consent_btn:"Učitaj kartu",
-    map_consent_alt:"Ili otvorite rutu u novoj kartici →",
+    map_alt:"Isječak karte: lokacija Bretonischer Ring 18 u Grasbrunnu (Neukeferloh), blizu kolodvora Vaterstetten",
+    map_open_osm:"Otvori u OpenStreetMapu",
+    map_open_gmaps:"Otvori u Google kartama",
+    map_credit:"Karta:",
+    map_credit_link:"© suradnici OpenStreetMapa",
     float_phone_tip:"Nazovi", float_mail_tip:"Pošalji e-mail",
     float_top_tip:"Na vrh"
   }
@@ -1363,6 +1365,10 @@ function setLang(lang){
     const key = el.dataset.i18n;
     const val = translations[lang]?.[key];
     if(val !== undefined) el.textContent = val;
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el=>{
+    const val = translations[lang]?.[el.dataset.i18nAlt];
+    if(val !== undefined) el.alt = val;
   });
   try{ localStorage.setItem('vso-lang', lang); }catch(e){}
   document.querySelectorAll('.lang-sw a').forEach(a=>{
@@ -1517,24 +1523,6 @@ function scrollToTop(){
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 document.getElementById('scrollTopBtn')?.addEventListener('click', scrollToTop);
-
-/* ============================================================
-   Map-Consent: Google Maps wird erst nach Klick geladen (DSGVO)
-   ============================================================ */
-function loadMap(){
-  var wrap = document.getElementById('mapWrap');
-  if (!wrap) return;
-  var url = 'https://maps.google.com/maps?q=Bretonischer+Ring+18,+85630+Grasbrunn&t=&z=16&ie=UTF8&iwloc=&output=embed';
-  wrap.innerHTML = '<iframe src="' + url + '" width="100%" height="100%" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Standort: Bretonischer Ring 18, 85630 Grasbrunn"></iframe>';
-  try { localStorage.setItem('vso-maps-consent', '1'); } catch(e) {}
-}
-document.getElementById('loadMapBtn')?.addEventListener('click', loadMap);
-// Wiederkehrende Besucher: Karte direkt laden, wenn schon zugestimmt
-try {
-  if (localStorage.getItem('vso-maps-consent') === '1') {
-    setTimeout(loadMap, 200);
-  }
-} catch(e) {}
 
 /* ============================================================
    Sticky Floating-CTAs: erscheinen wenn Hero-CTA-Sidebar aus
